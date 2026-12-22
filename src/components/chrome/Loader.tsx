@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Black curtain with three gold dots and the name, shown once on first load. */
+/** Black curtain with the gold bird and the name, shown once on first load. */
 export function Loader() {
   const [out, setOut] = useState(false);
   useEffect(() => {
@@ -13,12 +13,10 @@ export function Loader() {
   return (
     <div id="ld" aria-hidden="true" className={out ? "out" : undefined}>
       <div>
-        <div className="wk">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="w">IARANAVI</div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- vector logo, nothing to optimise */}
+        <img className="lb" src="/media/logo/iaranavi-ave-dorado.svg" alt="" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- vector logo, nothing to optimise */}
+        <img className="ln" src="/media/logo/iaranavi-nombre-dorado.svg" alt="IARANAVI" />
       </div>
     </div>
   );

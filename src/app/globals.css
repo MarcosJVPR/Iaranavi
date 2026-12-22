@@ -15,6 +15,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ld .wk{display:flex;gap:14px;justify-content:center;margin:0 auto 22px}#ld .wk i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc9a,#C9A24A 55%,#8a6a25);opacity:0;animation:fade .5s forwards}#ld .wk i:nth-child(2){animation-delay:.25s}#ld .wk i:nth-child(3){animation-delay:.5s}
 
 #ld .w{font-family:var(--f-italiana),var(--f-bodoni),serif;font-size:20px;letter-spacing:.4em;padding-left:.4em;opacity:0;animation:fade 1s .6s forwards}
+#ld .lb{display:block;height:84px;width:auto;margin:0 auto 22px;opacity:0;animation:fade .8s forwards}
+#ld .ln{display:block;height:18px;width:auto;margin:0 auto;opacity:0;animation:fade 1s .6s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 
@@ -23,7 +25,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-colum
 header.solid{background:rgba(239,233,218,.94);color:var(--bk);backdrop-filter:blur(8px)}
 header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rd)}
 .logo{font-family:var(--f-italiana),var(--f-bodoni),serif;font-size:21px;letter-spacing:.32em;text-decoration:none;justify-self:center;padding-left:.32em}
-.logo{padding-left:0;display:block}.logo i{display:block;height:52px;aspect-ratio:1004/565;background:currentColor;-webkit-mask:url(/media/logo-iaranavi.svg) center/contain no-repeat;mask:url(/media/logo-iaranavi.svg) center/contain no-repeat}
+.logo{padding-left:0;display:block}.logo i{display:block;height:52px;aspect-ratio:1120/680;background:currentColor;-webkit-mask:url(/media/logo-iaranavi.svg) center/contain no-repeat;mask:url(/media/logo-iaranavi.svg) center/contain no-repeat}
 .hl,.hr{display:flex;gap:4px;align-items:center}
 .hr{justify-self:end}
 .ib{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;font-size:13px;font-weight:400}
@@ -299,6 +301,7 @@ details p{margin:0 0 14px}
 html[lang=es] .legal .lg-en,html:not([lang=es]) .legal .lg-es{display:none}
 .legal .form{border:1px solid var(--ln);padding:16px 18px;background:#fff}
 /* footer */
+footer .huge img{display:block;height:clamp(150px,22vw,280px);width:auto;margin:0 auto}
 footer{background:var(--bk);color:#cfc8b8;padding:0 0 32px;font-size:14px}
 footer .huge{font-family:var(--f-italiana),var(--f-bodoni),serif;font-size:clamp(56px,17vw,240px);line-height:.9;text-align:center;color:#24221f;padding:40px 0 30px;letter-spacing:.06em;overflow:hidden;white-space:nowrap}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -315,7 +318,7 @@ footer a:hover{color:var(--au)}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  .kin span,.sub,.links,#ld .w{transform:none;opacity:1}
- #ld .wk i{opacity:1}
+ #ld .wk i,#ld .lb,#ld .ln{opacity:1}
  .js [data-split] .w,.js .up{opacity:1;transform:none}
 }
 

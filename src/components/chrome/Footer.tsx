@@ -7,7 +7,10 @@ export function Footer() {
   const { t } = useLang();
   return (
     <footer>
-      <div className="huge" aria-hidden="true">IARANAVI</div>
+      <div className="huge">
+        {/* eslint-disable-next-line @next/next/no-img-element -- vector logo, nothing to optimise */}
+        <img src="/media/logo/iaranavi-logo-dorado.svg" alt="IARANAVI" />
+      </div>
       <div className="fcols">
         <div>
           <h4>IARANAVI</h4>
