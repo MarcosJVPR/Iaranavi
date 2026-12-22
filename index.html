@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>IARANAVI web prototype</title>
 <meta name="claude:search" content="Navigable prototype of a luxury knitwear brand website with a cinematic feel. An animated entrance, full-screen looping films with a sound button, kinetic titles, a scroll-driven zoom into the knit, a horizontal strip of short films, a product page with presale counter, countdown and unboxing sequence, a legend told word by word with a painted backdrop, and a schematic jungle map. Ivory, black and gold, in the spirit of high-fashion house sites.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +35,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-colum
 header.solid{background:rgba(239,233,218,.94);color:var(--bk);backdrop-filter:blur(8px)}
 header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rd)}
 .logo{font-family:"Italiana","Bodoni Moda",serif;font-size:21px;letter-spacing:.32em;text-decoration:none;justify-self:center;padding-left:.32em}
+.logo{padding-left:0;display:block}.logo i{display:block;height:52px;aspect-ratio:1004/565;background:currentColor;-webkit-mask:url(media/logo-iaranavi.svg) center/contain no-repeat;mask:url(media/logo-iaranavi.svg) center/contain no-repeat}
 .hl,.hr{display:flex;gap:4px;align-items:center}
 .hr{justify-self:end}
 .ib{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;font-size:13px;font-weight:400}
@@ -411,7 +413,7 @@ em,i{font-family:inherit}
 
 <header id="hd">
  <div class="hl"><button class="ib" id="mb" data-es="Menú">Menu</button></div>
- <a class="logo" href="#inicio" aria-label="IARANAVI">IARANAVI</a>
+ <a class="logo" href="#inicio" aria-label="IARANAVI"><i aria-hidden="true"></i></a>
  <div class="hr">
   <button class="ib" id="lg" aria-label="Language">ES</button>
   <button class="ib bag" id="bagb"><span><span data-es="Bolsa">Bag</span><b>0</b></span></button>
