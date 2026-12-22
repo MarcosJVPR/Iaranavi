@@ -10,7 +10,7 @@ const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable:
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-cormorant" });
 
 export const metadata: Metadata = {
-  title: "IARANAVI web prototype",
+  title: "IARANAVI",
   description:
     "IARANAVI, a Madrid luxury knitwear house telling stories from the Watunna, the oral tradition of the Ye'kwana people. Huehanna, 150 numbered pieces.",
   referrer: "strict-origin-when-cross-origin",

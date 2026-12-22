@@ -14,7 +14,7 @@ export function ButtonDesign() {
           <Up as="figure">
             <Image src="/media/boton-diseno.png" alt="" width={700} height={700} sizes="280px" style={{ height: "auto" }} />
             <figcaption>
-              {t("The drawing: a walking bird over engraved lines, double rim.", "El dibujo: un ave caminando sobre líneas grabadas, doble borde.")}
+              {t("The drawing: the paují walking, crest curled, inside a ring.", "El dibujo: el paují caminando, con la cresta rizada, dentro de un aro.")}
             </figcaption>
           </Up>
           <Up as="figure" className="dk">

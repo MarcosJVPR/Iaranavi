@@ -29,7 +29,6 @@ export function Footer() {
       </div>
       <div className="fbase">
         <span>Madrid</span>
-        <span>{t("Prototype · placeholder content and films", "Prototipo · contenido y vídeos de relleno")}</span>
       </div>
     </footer>
   );
