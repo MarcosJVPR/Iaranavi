@@ -41,7 +41,7 @@ export interface Tag {
 
 export const TAGS: Record<ModelId, readonly Tag[]> = {
   M: [
-    { p: [4.48, 73, 6.6], n: [0.5, 0, 1], text: "Botón ave dorado, 8 mm, a la izquierda de quien lo lleva" },
+    { p: [4.48, 73, 6.6], n: [0.5, 0, 1], text: "Botón ave dorado, 18 mm, a la izquierda de quien lo lleva" },
     { p: [-3, 75.4, 7.3], n: [0, 0.6, 1], text: "Cuello vuelto doble, canalé alineado con los rayos; línea carmín de 2 mm bajo el doblez", left: true },
     { p: [-9, 52, 12.6], n: [-0.3, 0, 1], text: "Rayos y símbolos en hilo brillante; se apagan a ~32 cm del HPS", left: true },
     { p: [9, 24, 12.9], n: [0.3, 0, 1], text: "Fondo mate: relieve de cestería 1×1 cm" },

@@ -528,15 +528,16 @@ function collar(id: ModelId): THREE.Group {
   return grp;
 }
 
-/** Men: engraved gold bird button, 8 mm, on the wearer's left, 4.5 cm off centre. */
+/** Men: engraved gold bird button, 18 mm (tech pack v4.5), on the wearer's left, 4.5 cm off centre. */
 function birdButton(): THREE.Group {
   const tx = new THREE.TextureLoader().load("/media/boton-textura-3d.jpg");
   tx.encoding = THREE.sRGBEncoding;
-  const g = new THREE.SphereGeometry(0.4, 48, 24, 0, TAU, 0, Math.PI / 2);
+  const R = 0.9; // radius in cm
+  const g = new THREE.SphereGeometry(R, 48, 24, 0, TAU, 0, Math.PI / 2);
   g.scale(1, 1, 0.55);
   // planar UVs on the face
   const p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
-  for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 + p.getX(i) / 0.84, 0.5 + p.getZ(i) / 0.84);
+  for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 + p.getX(i) / (2.1 * R), 0.5 + p.getZ(i) / (2.1 * R));
   const m = new THREE.Mesh(
     g,
     new THREE.MeshStandardMaterial({ map: tx, bumpMap: tx, bumpScale: 0.02, metalness: 1, roughness: 0.3, color: 0xffffff, envMapIntensity: 1.5 }),
