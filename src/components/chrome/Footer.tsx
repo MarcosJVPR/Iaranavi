@@ -1,0 +1,36 @@
+"use client";
+
+import Link from "next/link";
+import { useLang } from "@/lib/i18n";
+
+export function Footer() {
+  const { t } = useLang();
+  return (
+    <footer>
+      <div className="huge" aria-hidden="true">IARANAVI</div>
+      <div className="fcols">
+        <div>
+          <h4>IARANAVI</h4>
+          <Link href="/huehanna">Huehanna</Link>
+          <Link href="/leyenda">{t("The legend", "La leyenda")}</Link>
+          <Link href="/casa">{t("Ättä", "Ättä")}</Link>
+        </div>
+        <div>
+          <h4>{t("Help", "Ayuda")}</h4>
+          <Link href="/casa">{t("Receipts", "Recibos")}</Link>
+          <Link href="/envios">{t("Shipping and returns", "Envíos y devoluciones")}</Link>
+          <Link href="/privacidad">{t("Privacy", "Privacidad")}</Link>
+          <Link href="/huehanna">{t("Care", "Cuidados")}</Link>
+        </div>
+        <div>
+          <h4>{t("News", "Novedades")}</h4>
+          <p style={{ margin: 0, color: "#8d877b" }}>{t("Presale dates and new pieces.", "Fechas de preventa y nuevas piezas.")}</p>
+        </div>
+      </div>
+      <div className="fbase">
+        <span>Madrid</span>
+        <span>{t("Prototype · placeholder content and films", "Prototipo · contenido y vídeos de relleno")}</span>
+      </div>
+    </footer>
+  );
+}
