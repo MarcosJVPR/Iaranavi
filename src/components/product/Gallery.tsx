@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Shot } from "@/components/Shot";
 
 const PHOTOS = [
   { src: "/media/m-front.jpg", alt: "Huehanna, men" },
@@ -36,7 +35,6 @@ export function Gallery() {
             style={{ objectFit: "cover", filter: "brightness(1.1)" }}
           />
           <div className="sweep" />
-          <Shot en="Film 5 · macro of the relief, raking light" es="Vídeo 5 · macro del relieve con luz rasante" />
         </div>
       </div>
       <div className="dots" id="dots">

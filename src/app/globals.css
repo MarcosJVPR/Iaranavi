@@ -42,7 +42,7 @@ header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:
 #menu small{margin-top:auto;color:#a39d90;font-size:13px}
 
 
-/* films (placeholders) */
+/* films */
 .film{position:relative;overflow:hidden;background:var(--bk);color:var(--iv);isolation:isolate}
 .film>svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .drift{animation:drift 18s ease-in-out infinite alternate;transform-origin:50% 50%}
@@ -52,8 +52,6 @@ header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .sweep{position:absolute;inset:-20%;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(239,233,218,.10) 48%,rgba(201,162,74,.10) 52%,transparent 62%);animation:sw 8s ease-in-out infinite}
 @keyframes sw{0%{transform:translateX(-55%)}100%{transform:translateX(55%)}}
-.shot{position:absolute;left:max(4vw,16px);top:72px;z-index:2;font-size:13px;color:#d6cfbf;background:rgba(21,21,21,.62);border:1px solid #3a3731;padding:4px 12px;border-radius:20px;max-width:calc(100% - 140px)}
-.shot b{color:var(--au);font-weight:400}
 .snd{position:absolute;right:max(4vw,16px);bottom:84px;z-index:3;background:rgba(21,21,21,.5);border:1px solid #57524a;border-radius:24px;min-height:44px;padding:0 16px;color:var(--iv);font-size:13px;display:flex;gap:10px;align-items:center}
 .snd .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
 .snd .eq i{width:2px;height:3px;background:#8d877b}
@@ -224,7 +222,7 @@ details p{margin:0 0 14px}
 .scenes{position:relative;margin-top:-100svh}
 .scene{min-height:110svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(6vw,20px) 16svh;color:var(--iv)}
 .scene .big{text-shadow:0 2px 30px rgba(0,0,0,.6)}
-.atta .sub{color:#3b3832!important}.atta .shot{color:#3b3832;background:rgba(239,233,218,.8);border-color:#3b383244}.atta .bg{object-position:50% 50%}@media(max-width:700px){.atta .bg{object-position:88% 50%}}.atta .sweep{display:none}
+.atta .sub{color:#3b3832!important}.atta .bg{object-position:50% 50%}@media(max-width:700px){.atta .bg{object-position:88% 50%}}.atta .sweep{display:none}
 .scene .n{font-size:13px;color:#a39d90;margin-bottom:14px}
 .ep{transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.1,1)}
 .fly{animation:fly 6s ease-in-out infinite}
@@ -283,11 +281,10 @@ details p{margin:0 0 14px}
 #zoom .zB{opacity:clamp(0,calc((var(--p,0) - .3)*6),1);transform:scale(calc(.8 + var(--p,0)*1.2))}
 #zoom .zB img{width:100%;height:100%;object-fit:cover;filter:brightness(1.12) contrast(1.05)}
 #zoom .pin-in::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(8,8,7,.78));pointer-events:none;z-index:1}
-#zoom .cap,#zoom .aiw,#zoom .bar{z-index:2}
+#zoom .cap,#zoom .bar{z-index:2}
 #zoom .cap p,#zoom .cap span{text-shadow:0 1px 18px rgba(0,0,0,.9)}
 #zoom .cap span{color:#efe9da}
 #zoom .zC{width:100%;height:100%;opacity:clamp(0,calc((var(--p,0) - .66)*6),1);background:#0d0d0c}
-#zoom .aiw{position:absolute;left:max(6vw,20px);top:92px;margin:0;font-size:13px;color:#efe9da;background:rgba(10,10,9,.55);padding:6px 10px;border-radius:4px;max-width:24em}
 
 /* legal pages */
 .legal{background:var(--iv);color:var(--bk);padding:120px max(5vw,16px) 80px}
@@ -296,7 +293,6 @@ details p{margin:0 0 14px}
 .legal h2{font-size:clamp(24px,3vw,32px);margin:40px 0 10px}
 .legal p,.legal li{font-size:16px;line-height:1.6;max-width:40em}
 .legal ul{padding-left:20px}
-.legal .draft{border:1px solid var(--rd);color:var(--rd);padding:10px 14px;font-size:14px;margin:0 0 28px}
 .legal mark{background:#f3dfa8;color:var(--bk);padding:0 4px}
 html[lang=es] .legal .lg-en,html:not([lang=es]) .legal .lg-es{display:none}
 .legal .form{border:1px solid var(--ln);padding:16px 18px;background:#fff}
@@ -324,7 +320,6 @@ footer a:hover{color:var(--au)}
 
 /* gold for details that sit on dark */
 .mq{border-color:rgba(201,162,74,.45)}
-.shot{border-color:rgba(201,162,74,.5)}
 .snav button,.snd{border-color:rgba(201,162,74,.7);color:var(--au)}
 #zoom .bar{background:rgba(201,162,74,.3)}
 .wa{border-color:var(--au);color:var(--au)}
