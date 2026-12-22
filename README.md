@@ -1,13 +1,24 @@
-# IARANAVI · web
+# IARANAVI
 
-Base de la web de IARANAVI: prototipo navegable v2 (Inicio, Huehanna, La leyenda, La casa).
+Website for IARANAVI, a Madrid-based luxury knitwear brand that tells stories from the Watunna, the oral tradition of the Ye'kwana people of the Venezuelan Amazon. The first piece, Huehanna, is a turtleneck in 150 numbered pieces.
 
-- `index.html`: página única, sin dependencias de compilación. Solo carga las fuentes de Google Fonts (Bodoni Moda y Jost).
-- Para verla en local, abre `index.html` en el navegador.
+## What's inside
 
-## Pendiente antes de publicar
+- **Home**: full-screen film hero with a sound toggle, kinetic titles and a scroll-driven zoom into the knit.
+- **Huehanna**: product page with gallery, men/women cut, sizes, numbered-piece picker, presale countdown and a scroll unboxing sequence.
+- **3D viewer**: a 360° view of the garment built with three.js (`visor-360.html`).
+- **The legend**: the Watunna story told in painted scenes as you scroll.
+- **Ättä**: an interactive pop-up map of the Caura river with tap cards.
+- English by default, Spanish when the browser is set to Spanish.
 
-- Los vídeos son de relleno. Cada hueco indica qué hay que grabar (Vídeo 0 a 10); la lista completa está en la [lista audiovisual](https://claude.ai/artifact/GPJ8PhyeQw9xBAcuKgUCzJ).
-- La fecha de preventa (1 de julio de 2027) es de ejemplo.
-- El formulario de email no envía a ningún sitio todavía.
-- El texto de la leyenda debe validarse con los ye'kwana; la versión en ye'kwana está pendiente de traducción.
+## Stack
+
+Static HTML, CSS and vanilla JavaScript, no build step. Google Fonts and three.js from public CDNs. Deployed on Vercel.
+
+## Run locally
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
