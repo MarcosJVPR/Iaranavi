@@ -42,8 +42,8 @@ export function Unboxing() {
             id="bxcard"
             src="/media/box-card.jpg"
             alt=""
-            width={451}
-            height={605}
+            width={864}
+            height={1159}
             sizes="270px"
             style={{ opacity: card ? 1 : 0, transform: card ? "translateY(0) rotate(-4deg)" : "translateY(30px) rotate(-4deg)" }}
           />

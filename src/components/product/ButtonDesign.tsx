@@ -18,7 +18,7 @@ export function ButtonDesign() {
             </figcaption>
           </Up>
           <Up as="figure" className="dk">
-            <Image src="/media/boton-disc.png" alt="" width={505} height={505} sizes="280px" style={{ height: "auto" }} />
+            <Image src="/media/boton-disc.png" alt="" width={700} height={700} sizes="280px" style={{ height: "auto" }} />
             <figcaption>{t("In gold brass. Men only, on the wearer's left.", "En latón dorado. Solo en el hombre, a su izquierda.")}</figcaption>
           </Up>
         </div>
