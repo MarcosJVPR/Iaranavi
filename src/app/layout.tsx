@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Cormorant_Garamond, Italiana, Jost } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { LangProvider } from "@/lib/i18n";
 import { SiteProvider } from "@/lib/site";
 
-const italiana = Italiana({ subsets: ["latin"], weight: "400", variable: "--f-italiana" });
-const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--f-bodoni" });
-const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--f-jost" });
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], variable: "--f-cormorant" });
+/** Brand letter drawn for IARANAVI: capitals only, for the name, piece names and short titles (24 px and up). */
+const display = localFont({ src: "../fonts/IARANAVI-Display-Regular.woff2", variable: "--f-display", display: "swap" });
+/** Text letter for everything else. */
+const sans = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--f-sans" });
 
 export const metadata: Metadata = {
   title: "IARANAVI",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const fonts = [italiana.variable, bodoni.variable, jost.variable, cormorant.variable].join(" ");
+  const fonts = [display.variable, sans.variable].join(" ");
   return (
     <html lang="en" className={fonts} suppressHydrationWarning>
       <head>

@@ -9,7 +9,7 @@ import { useSite } from "@/lib/site";
 
 const SRC = {
   portrait: { loop: "/media/ep1-loop-v4.mp4", sound: "/media/ep1-sound-v4.mp4" },
-  landscape: { loop: "/media/ep1-loop4.mp4", sound: "/media/ep1-sound4.mp4" },
+  landscape: { loop: "/media/ep1-loop5.mp4", sound: "/media/ep1-sound5.mp4" },
 };
 
 /** Full-screen Episode 1 film. Turning the sound on swaps to the cut with audio at the same moment. */

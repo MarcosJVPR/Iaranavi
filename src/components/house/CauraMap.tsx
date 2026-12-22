@@ -83,7 +83,7 @@ export function CauraMap() {
             <rect width="1000" height="760" rx="18" fill="#0b120d" opacity=".18" />
             <g className={layers.mine ? "ly" : "ly off"}>
               <path d="M700 230 C800 200 960 230 985 300 L985 640 C900 600 780 560 720 470 C680 400 660 300 700 230 Z" fill="url(#hatch)" />
-              <text x="760" y="300" fill="#f19aa5" fontSize="22" style={{ fontFamily: "var(--f-jost)" }}>
+              <text x="760" y="300" fill="#f19aa5" fontSize="22" style={{ fontFamily: "var(--f-sans)" }}>
                 {t("Mining arc", "Arco minero")}
               </text>
             </g>
@@ -100,11 +100,11 @@ export function CauraMap() {
                 strokeWidth="2.5"
                 strokeDasharray="10 8"
               />
-              <text x="300" y="660" fill="#ecd08a" fontSize="26" style={{ fontFamily: "var(--f-bodoni)" }}>
+              <text x="300" y="660" fill="#ecd08a" fontSize="26" style={{ fontFamily: "var(--f-display)" }}>
                 {t("Ye'kwana land", "Tierra ye'kwana")}
               </text>
             </g>
-            <text x="30" y="740" fill="#9f998c" fontSize="18" style={{ fontFamily: "var(--f-jost)" }}>
+            <text x="30" y="740" fill="#9f998c" fontSize="18" style={{ fontFamily: "var(--f-sans)" }}>
               {t("Schematic, not to scale. Approximate zones.", "Esquemático, no a escala. Zonas aproximadas.")}
             </text>
           </svg>
