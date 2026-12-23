@@ -2,13 +2,16 @@ import type { Bi } from "@/lib/i18n";
 import type { Cut } from "@/lib/site";
 
 /**
- * Opening of the home page. Set `video` to play a film in place of the photos
- * (portrait for phones, landscape for wider screens); the photos then act as its poster.
+ * Opening of the home page. A film plays in place of the photos where one exists
+ * for that orientation (portrait for phones, landscape for wider screens); elsewhere the photos stay.
  */
 export const HOME_HERO: {
   photos: readonly { cut: Cut; src: string; position: string }[];
-  video?: { portrait: string; landscape: string };
+  video: { portrait?: { src: string; poster: string }; landscape?: { src: string; poster: string } };
 } = {
+  video: {
+    portrait: { src: "/media/acuarela/inicio-loop-9x16.mp4", poster: "/media/acuarela/inicio-poster-9x16.jpg" },
+  },
   photos: [
     { cut: "w", src: "/media/w-front.jpg", position: "50% 30%" },
     { cut: "m", src: "/media/m-front.jpg", position: "50% 30%" },

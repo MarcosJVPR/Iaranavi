@@ -16,22 +16,29 @@ export function HeroLook() {
   const { setCut } = useSite();
   const [shown, setShown] = useState(0);
   const { photos, video } = HOME_HERO;
+  // Film for this screen's orientation, chosen after mount so server and browser render the same photos first.
+  const [film, setFilm] = useState<{ src: string; poster: string } | null>(null);
 
   useEffect(() => {
-    if (video || photos.length < 2) return;
+    const mq = window.matchMedia("(orientation: portrait)");
+    const pickFilm = () => setFilm((mq.matches ? video.portrait : video.landscape) ?? null);
+    pickFilm();
+    mq.addEventListener("change", pickFilm);
+    return () => mq.removeEventListener("change", pickFilm);
+  }, [video]);
+
+  useEffect(() => {
+    if (film || photos.length < 2) return;
     const id = window.setInterval(() => setShown((i) => (i + 1) % photos.length), 5000);
     return () => window.clearInterval(id);
-  }, [photos.length, video]);
+  }, [photos.length, film]);
 
   const go = (cut: Cut) => () => setCut(cut);
 
   return (
     <section id="hero" className="film look">
-      {video ? (
-        <video className="bg" autoPlay muted loop playsInline preload="auto" poster={photos[0].src}>
-          <source src={video.portrait} type="video/mp4" media="(orientation: portrait)" />
-          <source src={video.landscape} type="video/mp4" />
-        </video>
+      {film ? (
+        <video key={film.src} className="bg" src={film.src} poster={film.poster} autoPlay muted loop playsInline preload="auto" />
       ) : (
         <div className="lookph" aria-hidden="true">
           {photos.map((p, i) => (

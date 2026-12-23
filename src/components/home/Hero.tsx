@@ -7,13 +7,27 @@ import { SoundButton } from "@/components/SoundButton";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 
-const SRC = {
+interface Cut {
+  loop: string;
+  sound: string;
+}
+
+/** Marcos's Episode 1 edit. */
+const EPISODE_1: { portrait: Cut; landscape: Cut; poster: string } = {
   portrait: { loop: "/media/ep1-loop-v5.mp4", sound: "/media/ep1-sound-v5.mp4" },
   landscape: { loop: "/media/ep1-loop5.mp4", sound: "/media/ep1-sound5.mp4" },
+  poster: "/media/ep1-poster3.jpg",
 };
 
 /** Full-screen Episode 1 film. Turning the sound on swaps to the cut with audio at the same moment. */
-export function Hero({ links }: { links: readonly { href: string; en: string; es: string }[] }) {
+export function Hero({
+  links,
+  film = EPISODE_1,
+}: {
+  links: readonly { href: string; en: string; es: string }[];
+  film?: { portrait: Cut; landscape: Cut; poster: string };
+}) {
+  const SRC = film;
   const { t } = useLang();
   const { sound } = useSite();
   const video = useRef<HTMLVideoElement>(null);
@@ -42,11 +56,11 @@ export function Hero({ links }: { links: readonly { href: string; en: string; es
       },
       { once: true },
     );
-  }, [sound]);
+  }, [sound, SRC]);
 
   return (
     <section id="hero" className="film">
-      <video className="bg" ref={video} autoPlay muted loop playsInline preload="auto" poster="/media/ep1-poster3.jpg">
+      <video className="bg" ref={video} autoPlay muted loop playsInline preload="auto" poster={film.poster}>
         <source src={SRC.portrait.loop} type="video/mp4" media="(orientation: portrait)" />
         <source src={SRC.landscape.loop} type="video/mp4" />
       </video>
