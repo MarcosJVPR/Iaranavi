@@ -18,7 +18,7 @@ export function ProductGrid() {
       <p className="pgintro">
         {t(
           "Turtleneck. Ye'kwana basketry relief, tone on tone. A gold seal and a hidden red line.",
-          "Cuello morrocoy. Relieve de cestería ye'kwana, tono sobre tono. Un sello dorado y una línea roja escondida.",
+          "Cuello de morrocoy. Relieve de cestería ye'kwana, tono sobre tono. Un sello dorado y una línea roja escondida.",
         )}
       </p>
       <div className="pgtabs" role="tablist">

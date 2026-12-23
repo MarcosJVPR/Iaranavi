@@ -5,7 +5,7 @@ import { usePinProgress } from "@/hooks/usePinProgress";
 import { useLang } from "@/lib/i18n";
 
 const STEPS = [
-  { title: ["Huehanna.", "Huehanna."], detail: ["Turtleneck, gold seal, red line.", "Cuello morrocoy, sello dorado, línea roja."] },
+  { title: ["Huehanna.", "Huehanna."], detail: ["Turtleneck, gold seal, red line.", "Cuello de morrocoy, sello dorado, línea roja."] },
   { title: ["Ye'kwana basketry relief.", "Relieve de cestería ye'kwana."], detail: ["Tone on tone, 12 gauge", "Tono sobre tono, galga 12"] },
   { title: ["Smartcel and silk.", "Smartcel y seda."], detail: ["70% smartcel sensitive, 30% silk", "70 % smartcel sensitive, 30 % seda"] },
 ] as const;

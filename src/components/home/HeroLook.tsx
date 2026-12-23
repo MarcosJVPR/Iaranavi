@@ -43,8 +43,8 @@ export function HeroLook() {
       )}
       <div className="hshade" />
       <div className="lookcap">
-        <h1>{t("Huehanna turtleneck", "Jersey Huehanna")}</h1>
-        <p>{t("150 numbered pieces", "150 piezas numeradas")}</p>
+        <h1>Huehanna</h1>
+        <p>{t("Turtleneck · 150 numbered pieces", "Cuello de morrocoy · 150 piezas numeradas")}</p>
         <nav className="lookln">
           <Link href="/huehanna" onClick={go("w")}>{t("For her", "Para ella")}</Link>
           <Link href="/huehanna" onClick={go("m")}>{t("For him", "Para él")}</Link>

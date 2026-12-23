@@ -77,7 +77,7 @@ export function Viewer360Stage({ embed, model, onModelChange, size, onSizeChange
   };
 
   return (
-    <section ref={stageRef} className={embed ? `${styles.stage} ${styles.embed}` : styles.stage} aria-label="Visor 3D del jersey">
+    <section ref={stageRef} className={embed ? `${styles.stage} ${styles.embed}` : styles.stage} aria-label="Visor 3D de Huehanna">
       <div className={styles.tags} ref={tagsRef}>
         {TAGS[model].map((t) => (
           <div key={t.text} className={t.left ? `${styles.tag} ${styles.left}` : styles.tag}>

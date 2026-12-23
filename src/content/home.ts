@@ -26,13 +26,13 @@ export interface Tile {
 /** Product grid under the opening, one set per cut. */
 export const HOME_GRID: Record<Cut, readonly Tile[]> = {
   w: [
-    { src: "/media/w-front.jpg", title: ["Huehanna turtleneck", "Jersey Huehanna"], detail: ["Women · 245 €", "Mujer · 245 €"] },
+    { src: "/media/w-front.jpg", title: ["Huehanna", "Huehanna"], detail: ["Women · 245 €", "Mujer · 245 €"] },
     { src: "/media/w-back.jpg", title: ["The back", "La espalda"], detail: ["Teardrop keyhole and gold bar", "Ojal en lágrima y barrita dorada"] },
     { src: "/media/tejido-macro.jpg", title: ["The knit", "El tejido"], detail: ["Smartcel and silk, gauge 12", "Smartcel y seda, galga 12"] },
     { src: "/media/box-closed.jpg", title: ["The box", "La caja"], detail: ["Numbered piece, 1 of 150", "Pieza numerada, 1 de 150"] },
   ],
   m: [
-    { src: "/media/m-front.jpg", title: ["Huehanna turtleneck", "Jersey Huehanna"], detail: ["Men · 245 €", "Hombre · 245 €"] },
+    { src: "/media/m-front.jpg", title: ["Huehanna", "Huehanna"], detail: ["Men · 245 €", "Hombre · 245 €"] },
     { src: "/media/boton-front.png", title: ["The seal", "El sello"], detail: ["Engraved gold bird button", "Botón del ave, latón dorado"], fit: "contain" },
     { src: "/media/tejido-macro.jpg", title: ["The knit", "El tejido"], detail: ["Smartcel and silk, gauge 12", "Smartcel y seda, galga 12"] },
     { src: "/media/box-closed.jpg", title: ["The box", "La caja"], detail: ["Numbered piece, 1 of 150", "Pieza numerada, 1 de 150"] },
