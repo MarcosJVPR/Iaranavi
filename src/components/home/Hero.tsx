@@ -13,7 +13,7 @@ const SRC = {
 };
 
 /** Full-screen Episode 1 film. Turning the sound on swaps to the cut with audio at the same moment. */
-export function Hero() {
+export function Hero({ links }: { links: readonly { href: string; en: string; es: string }[] }) {
   const { t } = useLang();
   const { sound } = useSite();
   const video = useRef<HTMLVideoElement>(null);
@@ -58,8 +58,11 @@ export function Hero() {
         <Kinetic en="Huehanna" />
         <p className="sub">{t("150 numbered pieces.", "150 piezas numeradas.")}</p>
         <div className="links" style={{ justifyContent: "flex-start" }}>
-          <Link href="/huehanna">{t("Discover", "Descubrir")}</Link>
-          <Link href="/leyenda">{t("The legend", "La leyenda")}</Link>
+          {links.map((l) => (
+            <Link key={l.href + l.en} href={l.href}>
+              {t(l.en, l.es)}
+            </Link>
+          ))}
         </div>
       </div>
       <div className="scrollcue" />

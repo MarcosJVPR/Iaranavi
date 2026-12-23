@@ -356,3 +356,34 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .big em{font-style:normal}
 .count b,.cd b{font-family:var(--f-sans),system-ui,sans-serif;font-weight:500;letter-spacing:.02em}
 .legal h2{font-family:var(--f-sans),system-ui,sans-serif;font-weight:500;text-transform:none;letter-spacing:0}
+
+/* home opening: the piece worn, Prada-style */
+#hero.look{justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 56px}
+.lookph{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr}
+.lookph>div{position:relative}
+@media(max-width:820px){.lookph{display:block}.lookph>div{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.lookph>div.on{opacity:1}}
+.lookcap h1{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(30px,4.2vw,52px);line-height:1;margin:0}
+.lookcap p{margin:10px 0 16px;font-size:14px;color:#e4ddcd}
+.lookln{display:flex;gap:28px;justify-content:center}
+.lookln a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:6px 1px 3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s}
+.lookln a:hover{background-size:0 1px;background-position:100% 100%}
+
+/* product grid */
+.pgrid{background:#f6f3ec;padding:56px 0 2px;text-align:center}
+.pgintro{max-width:34em;margin:0 auto 22px;padding:0 20px;font-size:15px;color:#3b3832}
+.pgtabs{display:flex;gap:26px;justify-content:center;margin-bottom:26px}
+.pgtabs button{background:none;border:0;padding:4px 1px;font-size:14px;color:var(--mu);border-bottom:1px solid transparent}
+.pgtabs button.on{color:var(--bk);border-bottom-color:var(--bk)}
+.pgcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+@media(max-width:820px){.pgcells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgcell{display:block;text-decoration:none;background:#f6f3ec;padding-bottom:22px}
+.pgimg{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ebe6db}
+.pgimg img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.pgcell:hover .pgimg img{transform:scale(1.04)}
+.pgimg.fit img{padding:22%}
+.pgcell b{display:block;margin-top:12px;font-weight:500;font-size:13px}
+.pgcell span{display:block;font-size:12px;color:var(--mu)}
+
+/* door to the legend */
+.legentry{min-height:80svh;display:flex;align-items:center;text-align:center;padding:90px 0}
+.legentry .wrap{max-width:900px;margin:0 auto;padding:0 20px}
