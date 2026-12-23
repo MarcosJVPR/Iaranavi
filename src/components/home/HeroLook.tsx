@@ -43,7 +43,10 @@ export function HeroLook() {
         <div className="lookph" aria-hidden="true">
           {photos.map((p, i) => (
             <div key={p.src} className={i === shown ? "on" : undefined}>
-              <Image src={p.src} alt="" fill priority sizes="(max-width:820px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: p.position }} />
+              {/* Bleeds a few pixels past the cell so a light edge in the photo never shows as a seam. */}
+              <div className="lookbleed">
+                <Image src={p.src} alt="" fill priority sizes="(max-width:820px) 100vw, 50vw" style={{ objectFit: "cover", objectPosition: p.position }} />
+              </div>
             </div>
           ))}
         </div>

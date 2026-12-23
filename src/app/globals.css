@@ -25,7 +25,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-colum
 header.solid{background:rgba(239,233,218,.94);color:var(--bk);backdrop-filter:blur(8px)}
 header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rd)}
 .logo{font-family:var(--f-display),var(--f-sans),sans-serif;font-size:21px;letter-spacing:.32em;text-decoration:none;justify-self:center;padding-left:.32em}
-.logo{padding-left:0;display:block}.logo i{display:block;height:52px;aspect-ratio:1120/680;background:currentColor;-webkit-mask:url(/media/logo-iaranavi.svg) center/contain no-repeat;mask:url(/media/logo-iaranavi.svg) center/contain no-repeat}
+.logo{padding-left:0;display:block}.logo i{display:block;height:52px;aspect-ratio:1120/823;background:currentColor;-webkit-mask:url(/media/logo-iaranavi.svg) center/contain no-repeat;mask:url(/media/logo-iaranavi.svg) center/contain no-repeat}
 .hl,.hr{display:flex;gap:4px;align-items:center}
 .hr{justify-self:end}
 .ib{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;font-size:13px;font-weight:400}
@@ -360,7 +360,8 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 /* home opening: the piece worn, Prada-style */
 #hero.look{justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 56px}
 .lookph{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr}
-.lookph>div{position:relative}
+.lookph>div{position:relative;overflow:hidden}
+.lookbleed{position:absolute;inset:0 -6px}
 @media(max-width:820px){.lookph{display:block;top:clamp(64px,9svh,84px)}.lookph>div{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.lookph>div.on{opacity:1}}
 .lookcap h1{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(42px,6vw,76px);line-height:1;margin:0}
 .lookcap p{margin:10px 0 16px;font-size:14px;color:#e4ddcd}
