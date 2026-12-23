@@ -22,11 +22,15 @@ const FILM = {
 
 /**
  * Watercolour tale that opens the legend: vertical on phones, horizontal on wide screens.
- * It starts muted; the sound button unmutes it. Subtitles follow the site language.
+ * It tries to start with sound. Where the browser blocks that until the visitor interacts,
+ * it plays muted and, on the first tap, click or key, turns the sound on and starts the tale
+ * again from the beginning. The sound button mutes it. Subtitles follow the site language.
  */
 export function LegendFilm() {
   const { t, lang } = useLang();
-  const { sound } = useSite();
+  const { sound, setSound } = useSite();
+  // Set while the browser holds back sound until the first interaction.
+  const [waitingForTap, setWaitingForTap] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const [cut, setCut] = useState<"portrait" | "landscape">("landscape");
   const src = FILM[cut].src[lang];
@@ -61,12 +65,41 @@ export function LegendFilm() {
     return () => mq.removeEventListener("change", pick);
   }, []);
 
+  // Sound on by default.
+  useEffect(() => {
+    setSound(true);
+  }, [setSound]);
+
   useEffect(() => {
     const v = video.current;
     if (!v) return;
     v.muted = !sound;
-    if (sound) v.play().catch(() => {});
-  }, [sound, src]);
+    if (!sound) return;
+    v.play().catch(() => {
+      // Autoplay with sound refused: keep the picture moving and wait for a gesture.
+      v.muted = true;
+      v.play().catch(() => {});
+      setSound(false);
+      setWaitingForTap(true);
+    });
+  }, [sound, src, setSound]);
+
+  useEffect(() => {
+    if (!waitingForTap) return;
+    const start = () => {
+      setWaitingForTap(false);
+      const v = video.current;
+      if (v) {
+        v.currentTime = 0;
+        v.muted = false;
+        v.play().catch(() => {});
+      }
+      setSound(true);
+    };
+    const events = ["pointerdown", "keydown", "touchend"] as const;
+    events.forEach((e) => window.addEventListener(e, start, { once: true, capture: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, start, { capture: true }));
+  }, [waitingForTap, setSound]);
 
   // Show only the track in the current language.
   useEffect(() => {

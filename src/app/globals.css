@@ -397,3 +397,11 @@ body.hero-light header:not(.solid){color:var(--bk)}
 
 /* legend film: subtitles sit above the caption block */
 .legfilm video::cue{font-family:var(--f-sans),sans-serif;font-size:18px;background:rgba(10,10,9,.6);color:#efe9da}
+/* legend film: the sound button glows gold once on arrival, then settles */
+.legfilm .snd{animation:sndglow 2.6s cubic-bezier(.3,.6,.3,1) 1.4s 1 both}
+@keyframes sndglow{
+  0%{box-shadow:0 0 0 0 rgba(201,162,74,0);background:rgba(21,21,21,.5)}
+  30%{box-shadow:0 0 22px 6px rgba(201,162,74,.55),inset 0 0 12px rgba(243,220,154,.35);background:rgba(201,162,74,.38);color:#f3dc9a;border-color:#f3dc9a}
+  100%{box-shadow:0 0 0 0 rgba(201,162,74,0);background:rgba(21,21,21,.5)}
+}
+@media(prefers-reduced-motion:reduce){.legfilm .snd{animation:none}}
