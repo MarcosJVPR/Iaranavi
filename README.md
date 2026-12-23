@@ -5,7 +5,7 @@ Website for IARANAVI, a Madrid-based luxury knitwear brand that tells stories fr
 ## What's inside
 
 - **Home** (`/`): full-screen film hero with a sound toggle, kinetic titles and a scroll-driven zoom into the knit.
-- **Huehanna** (`/huehanna`): product page with gallery, men/women cut, sizes, numbered-piece picker, presale countdown, waitlist form and a scroll unboxing sequence.
+- **Huehanna** (`/huehanna`): product page with gallery, men/women cut, sizes, numbered-piece picker, presale countdown and a scroll unboxing sequence.
 - **3D viewer** (`/visor-360`, also embedded in the product page): a 360° procedural model of the garment built with three.js from the tech pack measurements.
 - **The legend** (`/leyenda`): the Watunna story told in painted scenes as you scroll.
 - **Ättä** (`/casa`): an interactive pop-up map of the Caura river with tap cards.

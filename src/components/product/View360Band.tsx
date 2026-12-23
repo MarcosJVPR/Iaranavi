@@ -23,12 +23,6 @@ export function View360Band() {
             {near && <Viewer360 embed />}
           </div>
         </Up>
-        <p className="note">
-          {t(
-            "Provisional 3D model, built from the tech pack. The real piece will be photographed in 360° with the sample.",
-            "Modelo 3D provisional, hecho con el tech pack. La pieza real se fotografiará en 360° con la muestra.",
-          )}
-        </p>
       </div>
     </section>
   );

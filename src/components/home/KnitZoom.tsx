@@ -32,9 +32,6 @@ export function KnitZoom() {
             <span>{pick(s.detail)}</span>
           </div>
         ))}
-        <p className="aiw">
-          {pick(["Reference image made with AI. The final photo will be of the real sample.", "Imagen de referencia generada con IA. La foto final será de la muestra real."])}
-        </p>
       </div>
     </section>
   );

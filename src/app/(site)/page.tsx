@@ -4,7 +4,6 @@ import { Hero } from "@/components/home/Hero";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { KnitZoom } from "@/components/home/KnitZoom";
 import { Pieces } from "@/components/home/Pieces";
-import { Shot } from "@/components/Shot";
 import { SplitText } from "@/components/motion/SplitText";
 import { MARQUEE_HOUSE } from "@/content/marquee";
 import { Marquee } from "@/components/motion/Marquee";
@@ -39,7 +38,6 @@ export default function HomePage() {
             style={{ objectFit: "cover", filter: "brightness(.8)" }}
           />
           <div className="bg" style={{ background: "linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))" }} />
-          <Shot en="Film 9 · Caura river at dawn, no people" es="Vídeo 9 · río Caura al amanecer, sin personas" />
         </div>
         <div className="txt">
           <SplitText

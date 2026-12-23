@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState } from "react";
 import { Segmented } from "@/components/Segmented";
 import { EDITION_SIZE, pad3, PRESALE_OPENS, SIZES, TAKEN_NUMBERS, type Size } from "@/content/product";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useLang } from "@/lib/i18n";
 import { useSite, type Cut } from "@/lib/site";
 
-const EMAIL = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,24}$/i;
 
 /** Product details and presale controls: cut, size, numbered piece, countdown and waitlist. */
 export function BuyPanel() {
@@ -120,86 +119,12 @@ export function BuyPanel() {
   );
 }
 
-/** Email sign-up for the presale opening, with consent box and a hidden honeypot field. */
+/** Waitlist line under the countdown. */
 function Waitlist() {
   const { t } = useLang();
-  const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [honeypot, setHoneypot] = useState("");
-  const [message, setMessage] = useState("");
-
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (honeypot) return;
-    const value = email.trim();
-    if (!EMAIL.test(value)) {
-      setMessage(t("Check the email address.", "Revisa el email."));
-      (e.currentTarget.elements.namedItem("email") as HTMLInputElement | null)?.focus();
-      return;
-    }
-    if (!consent) {
-      setMessage(t("Tick the box to get the email.", "Marca la casilla para recibir el aviso."));
-      return;
-    }
-    setEmail("");
-    setConsent(false);
-    setMessage(
-      t(
-        "Almost done: we sent you an email to confirm. (Prototype: nothing was sent.)",
-        "Casi listo: te hemos enviado un email para confirmar. (Prototipo: no se ha enviado nada.)",
-      ),
-    );
-  };
-
   return (
-    <>
-      <form className="wl" id="wl" noValidate onSubmit={submit}>
-        <input
-          id="wlmail"
-          name="email"
-          type="email"
-          required
-          maxLength={254}
-          placeholder="Email"
-          aria-label="Email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <input
-          type="text"
-          name="web"
-          id="wlhp"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-          style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }}
-        />
-        <button type="submit">{t("Notify me", "Avisadme")}</button>
-      </form>
-      <label className="note wlc" style={{ display: "flex", gap: 8, alignItems: "flex-start", margin: "-4px 0 10px", cursor: "pointer" }}>
-        <input
-          type="checkbox"
-          id="wlok"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          style={{ marginTop: 3, accentColor: "var(--au)" }}
-        />
-        <span>
-          <span>
-            {t(
-              "I agree to get one email when the presale opens. I can unsubscribe at any time.",
-              "Acepto recibir un único aviso cuando abra la preventa. Puedo darme de baja en cualquier momento.",
-            )}
-          </span>{" "}
-          <Link href="/privacidad">{t("Privacy", "Privacidad")}</Link>
-        </span>
-      </label>
-      <p className="note" id="wlmsg" role="status" aria-live="polite" style={{ margin: "0 0 8px", minHeight: "1em" }}>
-        {message}
-      </p>
-    </>
+    <p className="note" id="wlmsg" style={{ margin: "12px 0 8px" }}>
+      {t("The waitlist opens soon.", "La lista de espera abre pronto.")}
+    </p>
   );
 }

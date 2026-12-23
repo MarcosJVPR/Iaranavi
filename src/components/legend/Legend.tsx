@@ -61,7 +61,7 @@ export function Legend() {
               scenes.current[i] = el;
             }}
           >
-            {i === 0 && <div className="n">{t("From the Watunna · story pending ye'kwana review", "Del Watunna · relato pendiente de validar con los ye'kwana")}</div>}
+            {i === 0 && <div className="n">{t("From the Watunna", "Del Watunna")}</div>}
             <SplitText en={s.en} es={s.es} />
             {i === SCENES.length - 1 && (
               <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginTop: 30, alignItems: "center" }}>

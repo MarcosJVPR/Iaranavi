@@ -4,7 +4,6 @@ export function ShippingES() {
   return (
     <>
       <h1>Envíos y devoluciones</h1>
-      <p className="draft">Borrador para revisar con un abogado o gestor antes de vender. Lo marcado en amarillo está pendiente.</p>
       <h2>Quién vende</h2>
       <p>IARANAVI, marca de <mark>[titular pendiente]</mark>, NIF <mark>[pendiente]</mark>, <mark>[dirección pendiente]</mark>, Madrid. Correo: <mark>[pendiente]</mark>.</p>
       <h2>Preventa</h2>
@@ -32,7 +31,6 @@ export function ShippingEN() {
   return (
     <>
       <h1>Shipping and returns</h1>
-      <p className="draft">Draft to be checked by a lawyer or accountant before selling. Highlighted items are pending.</p>
       <h2>Who sells</h2>
       <p>IARANAVI, a brand of <mark>[owner pending]</mark>, tax ID <mark>[pending]</mark>, <mark>[address pending]</mark>, Madrid. Email: <mark>[pending]</mark>.</p>
       <h2>Presale</h2>

@@ -4,7 +4,6 @@ export function PrivacyES() {
   return (
     <>
       <h1>Privacidad</h1>
-      <p className="draft">Borrador para revisar con un abogado o gestor antes de publicar. Lo marcado en amarillo está pendiente.</p>
       <h2>Responsable</h2>
       <p><mark>[Titular pendiente]</mark>, NIF <mark>[pendiente]</mark>, <mark>[dirección pendiente]</mark>, Madrid. Correo para privacidad: <mark>[pendiente]</mark>.</p>
       <h2>Qué datos usamos y para qué</h2>
@@ -28,7 +27,6 @@ export function PrivacyEN() {
   return (
     <>
       <h1>Privacy</h1>
-      <p className="draft">Draft to be checked by a lawyer or accountant before publishing. Highlighted items are pending.</p>
       <h2>Controller</h2>
       <p><mark>[Owner pending]</mark>, tax ID <mark>[pending]</mark>, <mark>[address pending]</mark>, Madrid. Privacy email: <mark>[pending]</mark>.</p>
       <h2>What data we use and why</h2>
