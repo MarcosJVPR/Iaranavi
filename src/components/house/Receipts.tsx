@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Up } from "@/components/motion/Up";
 import { useLang } from "@/lib/i18n";
 
-/** Where the 5% goes, and the permission behind the names and patterns. */
+/** Where the 5% goes. */
 export function Receipts() {
   const { t } = useLang();
   return (
@@ -15,15 +15,6 @@ export function Receipts() {
           {t(
             "5% of every piece goes to ye'kwana organisations. Every transfer will be published here.",
             "El 5 % de cada pieza va a organizaciones ye'kwana. Aquí publicaremos cada transferencia.",
-          )}
-        </Up>
-        <Up as="h2" style={{ marginTop: 36 }}>
-          {t("The permission", "El permiso")}
-        </Up>
-        <Up as="p" className="lead">
-          {t(
-            "Names and patterns are used with signed permission and payment to the community.",
-            "Los nombres y los dibujos se usan con permiso firmado y pago a la comunidad.",
           )}
         </Up>
       </div>

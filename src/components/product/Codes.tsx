@@ -39,7 +39,7 @@ export function Codes() {
               style={{ objectFit: "cover", objectPosition: "30% 30%", marginBottom: 14, display: "block" }}
             />
             <h3>{t("The relief", "El relieve")}</h3>
-            <p className="muted">{t("Ye'kwana basketry, with their permission.", "Cestería ye'kwana, con su permiso.")}</p>
+            <p className="muted">{t("Ye'kwana basketry.", "Cestería ye'kwana.")}</p>
           </Up>
         </div>
       </div>

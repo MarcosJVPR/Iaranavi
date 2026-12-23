@@ -46,7 +46,6 @@ export const MAP_PINS: readonly MapPin[] = [
       "The atta is the ye'kwana round house: one roof for the whole village. The ye'kwana live along the Caura and its tributaries. Exact locations are not shown.",
       "La atta es la casa redonda ye'kwana: un solo techo para todo el pueblo. Los ye'kwana viven a lo largo del Caura y sus afluentes. No mostramos ubicaciones exactas.",
     ],
-    link: { label: ["The permission", "El permiso"], href: "/casa" },
   },
   {
     key: "boat",
