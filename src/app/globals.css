@@ -365,6 +365,12 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 @media(max-width:820px){.lookph{display:block;top:clamp(64px,9svh,84px)}.lookph>div{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.lookph>div.on{opacity:1}}
 .lookcap h1{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(42px,6vw,76px);line-height:1;margin:0}
 .lookcap p{margin:10px 0 16px;font-size:14px;color:#e4ddcd}
+/* pale watercolour film: dark ink, title up in the sky */
+#hero.look.light{color:var(--bk);justify-content:flex-start;padding-top:clamp(96px,12svh,130px)}
+#hero.look.light .lookcap{text-shadow:0 0 14px rgba(246,243,236,.95),0 0 4px rgba(246,243,236,.8)}
+#hero.look.light .hshade{display:none}
+#hero.look.light .lookcap p{color:#3b3832}
+body.hero-light header:not(.solid){color:var(--bk)}
 .lookln{display:flex;gap:28px;justify-content:center}
 .lookln a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:6px 1px 3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s}
 .lookln a:hover{background-size:0 1px;background-position:100% 100%}

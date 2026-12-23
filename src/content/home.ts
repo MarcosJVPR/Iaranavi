@@ -5,9 +5,16 @@ import type { Cut } from "@/lib/site";
  * Opening of the home page. A film plays in place of the photos where one exists
  * for that orientation (portrait for phones, landscape for wider screens); elsewhere the photos stay.
  */
+/** A looping opening film. `tone: "light"` sets dark text and puts the title in the sky, for pale watercolour backgrounds. */
+export interface HeroFilm {
+  src: string;
+  poster: string;
+  tone?: "dark" | "light";
+}
+
 export const HOME_HERO: {
   photos: readonly { cut: Cut; src: string; position: string }[];
-  video: { portrait?: { src: string; poster: string }; landscape?: { src: string; poster: string } };
+  video: { portrait?: HeroFilm; landscape?: HeroFilm };
 } = {
   video: {
     portrait: { src: "/media/acuarela/inicio-loop-9x16.mp4", poster: "/media/acuarela/inicio-poster-9x16.jpg" },

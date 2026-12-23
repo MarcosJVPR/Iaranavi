@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HOME_HERO } from "@/content/home";
+import { HOME_HERO, type HeroFilm } from "@/content/home";
 import { useLang } from "@/lib/i18n";
 import { useSite, type Cut } from "@/lib/site";
 
@@ -17,7 +17,7 @@ export function HeroLook() {
   const [shown, setShown] = useState(0);
   const { photos, video } = HOME_HERO;
   // Film for this screen's orientation, chosen after mount so server and browser render the same photos first.
-  const [film, setFilm] = useState<{ src: string; poster: string } | null>(null);
+  const [film, setFilm] = useState<HeroFilm | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(orientation: portrait)");
@@ -26,6 +26,13 @@ export function HeroLook() {
     mq.addEventListener("change", pickFilm);
     return () => mq.removeEventListener("change", pickFilm);
   }, [video]);
+
+  // A pale film needs the transparent header in dark ink too.
+  useEffect(() => {
+    const light = film?.tone === "light";
+    document.body.classList.toggle("hero-light", light);
+    return () => document.body.classList.remove("hero-light");
+  }, [film]);
 
   useEffect(() => {
     if (film || photos.length < 2) return;
@@ -36,7 +43,7 @@ export function HeroLook() {
   const go = (cut: Cut) => () => setCut(cut);
 
   return (
-    <section id="hero" className="film look">
+    <section id="hero" className={film?.tone === "light" ? "film look light" : "film look"}>
       {film ? (
         <video key={film.src} className="bg" src={film.src} poster={film.poster} autoPlay muted loop playsInline preload="auto" />
       ) : (
