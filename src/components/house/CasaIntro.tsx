@@ -10,7 +10,7 @@ export function CasaIntro() {
       <div style={{ position: "relative" }}>
         <Kinetic en="Ättä" es="Ättä" style={{ fontSize: "clamp(48px,10vw,128px)" }} />
         <p className="sub" style={{ animationDelay: ".6s" }}>
-          {t("The ye'kwana roundhouse · name to confirm with the community", "La casa redonda ye'kwana · nombre por confirmar con la comunidad")}
+          {t("The ye'kwana roundhouse", "La casa redonda ye'kwana")}
         </p>
       </div>
     </>

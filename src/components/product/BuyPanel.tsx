@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Segmented } from "@/components/Segmented";
 import { EDITION_SIZE, pad3, PRESALE_OPENS, SIZES, TAKEN_NUMBERS, type Size } from "@/content/product";
@@ -95,8 +94,7 @@ export function BuyPanel() {
             "At opening: full payment. Estimated delivery mid-November 2027.",
             "Al abrir: pago completo. Entrega estimada a mediados de noviembre de 2027.",
           )}
-        </span>{" "}
-        <Link href="/envios">{t("Shipping and returns", "Envíos y devoluciones")}</Link>
+        </span>
       </p>
       <details open>
         <summary>{t("The piece", "La pieza")}</summary>

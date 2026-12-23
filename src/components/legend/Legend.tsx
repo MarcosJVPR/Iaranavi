@@ -6,7 +6,6 @@ import { Segmented } from "@/components/Segmented";
 import { SplitText } from "@/components/motion/SplitText";
 import { TextLink } from "@/components/TextLink";
 import { useLang, type Lang } from "@/lib/i18n";
-import { useSite } from "@/lib/site";
 
 const SCENES = [
   { en: "Before there were people, there was an *egg of stone*.", es: "Antes de que hubiera gente, hubo un *huevo de piedra*." },
@@ -27,7 +26,6 @@ const LANG_BUTTON = { color: "var(--iv)", borderColor: "#57524a" };
  */
 export function Legend() {
   const { t, lang, setLang } = useLang();
-  const { toast } = useSite();
   const [scene, setScene] = useState(0);
   const scenes = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -39,11 +37,6 @@ export function Legend() {
     scenes.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
-
-  const chooseLang = (v: Lang | "yk") => {
-    if (v === "yk") toast(t("Ye'kwana translation coming", "Traducción ye'kwana en camino"));
-    else setLang(v);
-  };
 
   return (
     <div className="leg">
@@ -66,16 +59,15 @@ export function Legend() {
             {i === SCENES.length - 1 && (
               <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginTop: 30, alignItems: "center" }}>
                 <TextLink href="/huehanna" en="See Huehanna" es="Ver Huehanna" />
-                <Segmented<Lang | "yk">
+                <Segmented<Lang>
                   id="leglang"
                   style={{ margin: 0 }}
                   buttonStyle={LANG_BUTTON}
                   value={lang}
-                  onChange={chooseLang}
+                  onChange={setLang}
                   options={[
                     { value: "en", label: "English" },
                     { value: "es", label: "Español" },
-                    { value: "yk", label: "Ye'kwana" },
                   ]}
                 />
               </div>

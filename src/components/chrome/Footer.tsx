@@ -21,8 +21,6 @@ export function Footer() {
         <div>
           <h4>{t("Help", "Ayuda")}</h4>
           <Link href="/casa">{t("Receipts", "Recibos")}</Link>
-          <Link href="/envios">{t("Shipping and returns", "Envíos y devoluciones")}</Link>
-          <Link href="/privacidad">{t("Privacy", "Privacidad")}</Link>
           <Link href="/huehanna">{t("Care", "Cuidados")}</Link>
         </div>
         <div>

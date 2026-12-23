@@ -11,7 +11,7 @@ import { Loader } from "./Loader";
 import { Menu } from "./Menu";
 
 /** Pages that used to live under `/#name` in the single-file site. */
-const LEGACY_HASHES = ["huehanna", "leyenda", "casa", "envios", "privacidad"];
+const LEGACY_HASHES = ["huehanna", "leyenda", "casa"];
 
 /**
  * Everything around the page content: loader, header, menu, footer, the sticky

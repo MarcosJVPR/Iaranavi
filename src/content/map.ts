@@ -95,8 +95,8 @@ export const MAP_PINS: readonly MapPin[] = [
     title: ["Scarlet macaw", "Guacamaya roja"],
     kicker: ["Wildlife · house colour", "Fauna · color de la casa"],
     body: [
-      "Ara macao. Lives in the Caura forests and nests in tall trees. Our red: the hidden line inside every collar. Its place in ye'kwana tradition will be written with the community.",
-      "Ara macao. Vive en los bosques del Caura y anida en árboles altos. Nuestro rojo: la línea escondida dentro de cada cuello. Su lugar en la tradición ye'kwana lo escribiremos con la comunidad.",
+      "Ara macao. Lives in the Caura forests and nests in tall trees. Our red: the hidden line inside every collar.",
+      "Ara macao. Vive en los bosques del Caura y anida en árboles altos. Nuestro rojo: la línea escondida dentro de cada cuello.",
     ],
   },
   {
@@ -108,8 +108,8 @@ export const MAP_PINS: readonly MapPin[] = [
     title: ["Black curassow", "Paují"],
     kicker: ["Wildlife · house colour", "Fauna · color de la casa"],
     body: [
-      "Crax alector. A large black bird that walks the forest floor, with a yellow beak and a curled crest. Our black: the colour of Huehanna. Its place in ye'kwana tradition will be written with the community.",
-      "Crax alector. Ave grande y negra que camina por el suelo de la selva, con pico amarillo y cresta rizada. Nuestro negro: el color de Huehanna. Su lugar en la tradición ye'kwana lo escribiremos con la comunidad.",
+      "Crax alector. A large black bird that walks the forest floor, with a yellow beak and a curled crest. Our black: the colour of Huehanna.",
+      "Crax alector. Ave grande y negra que camina por el suelo de la selva, con pico amarillo y cresta rizada. Nuestro negro: el color de Huehanna.",
     ],
   },
   {
@@ -121,8 +121,8 @@ export const MAP_PINS: readonly MapPin[] = [
     title: ["Yellow-banded poison frog", "Rana flecha amarilla"],
     kicker: ["Wildlife · house colour", "Fauna · color de la casa"],
     body: [
-      "Dendrobates leucomelas. A small yellow and black frog of the Guiana Shield; its colours warn that it is poisonous. Our gold: the seal of the bird. Its place in ye'kwana tradition will be written with the community.",
-      "Dendrobates leucomelas. Rana pequeña amarilla y negra del Escudo Guayanés; sus colores avisan de que es venenosa. Nuestro oro: el sello del ave. Su lugar en la tradición ye'kwana lo escribiremos con la comunidad.",
+      "Dendrobates leucomelas. A small yellow and black frog of the Guiana Shield; its colours warn that it is poisonous. Our gold: the seal of the bird.",
+      "Dendrobates leucomelas. Rana pequeña amarilla y negra del Escudo Guayanés; sus colores avisan de que es venenosa. Nuestro oro: el sello del ave.",
     ],
   },
   {
@@ -134,8 +134,8 @@ export const MAP_PINS: readonly MapPin[] = [
     title: ["White bellbird", "Campanero"],
     kicker: ["Wildlife · house colour", "Fauna · color de la casa"],
     body: [
-      "Procnias albus. The male sings from the treetops one of the loudest calls of any bird. Our ivory: the colour of the page you are reading. Its place in ye'kwana tradition will be written with the community.",
-      "Procnias albus. El macho canta desde lo alto uno de los cantos más fuertes de las aves. Nuestro marfil: el color de esta página. Su lugar en la tradición ye'kwana lo escribiremos con la comunidad.",
+      "Procnias albus. The male sings from the treetops one of the loudest calls of any bird. Our ivory: the colour of the page you are reading.",
+      "Procnias albus. El macho canta desde lo alto uno de los cantos más fuertes de las aves. Nuestro marfil: el color de esta página.",
     ],
   },
 ];
