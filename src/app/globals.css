@@ -212,13 +212,13 @@ details p{margin:0 0 14px}
 .leg{position:relative}
 .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;transition:background 1.2s}
 .stage svg{width:min(62%,360px);height:auto}
-.lgbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform-origin:42% 72%;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 2s}
+.lgbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%;transform-origin:66% 65%;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),filter 2s}
 .lgtint{position:absolute;inset:0;transition:background 1.6s;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.55))}
-.stage[data-s="0"] .lgbg{transform:scale(1.9);filter:brightness(.45) saturate(.8)}
-.stage[data-s="1"] .lgbg{transform:scale(1.6);filter:brightness(.8) saturate(1.1)}
-.stage[data-s="2"] .lgbg{transform:scale(1.35) rotate(-1deg);filter:brightness(.55) saturate(.7)}
-.stage[data-s="3"] .lgbg{transform:scale(1.05);filter:brightness(.75)}
-.stage[data-s="4"] .lgbg{transform:scale(1.15);filter:brightness(1.05) saturate(1.1)}
+.stage[data-s="0"] .lgbg{transform:scale(1.9);filter:brightness(.75) saturate(.9)}
+.stage[data-s="1"] .lgbg{transform:scale(1.6);filter:brightness(1.05) saturate(1.1)}
+.stage[data-s="2"] .lgbg{transform:scale(1.35) rotate(-1deg);filter:brightness(.8) saturate(.8)}
+.stage[data-s="3"] .lgbg{transform:scale(1.05);filter:brightness(1)}
+.stage[data-s="4"] .lgbg{transform:scale(1.15);filter:brightness(1.2) saturate(1.1)}
 .scenes{position:relative;margin-top:-100svh}
 .scene{min-height:110svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(6vw,20px) 16svh;color:var(--iv)}
 .scene .big{text-shadow:0 2px 30px rgba(0,0,0,.6)}
@@ -394,3 +394,6 @@ body.hero-light header:not(.solid){color:var(--bk)}
 /* door to the legend */
 .legentry{min-height:80svh;display:flex;align-items:center;text-align:center;padding:90px 0}
 .legentry .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+/* legend film: subtitles sit above the caption block */
+.legfilm video::cue{font-family:var(--f-sans),sans-serif;font-size:18px;background:rgba(10,10,9,.6);color:#efe9da}
