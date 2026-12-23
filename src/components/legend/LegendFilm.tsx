@@ -7,9 +7,19 @@ import { SoundButton } from "@/components/SoundButton";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 
+/**
+ * One narration per language: Venezuelan Spanish for "es", British English for "en".
+ * Until the English cut exists, "en" points at the Spanish files.
+ */
 const FILM = {
-  portrait: { src: "/media/acuarela/leyenda-cuento-9x16.mp4", poster: "/media/acuarela/leyenda-cuento-poster-9x16.jpg" },
-  landscape: { src: "/media/acuarela/leyenda-cuento-16x9.mp4", poster: "/media/acuarela/leyenda-cuento-poster-16x9.jpg" },
+  portrait: {
+    src: { es: "/media/acuarela/leyenda-cuento-9x16.mp4", en: "/media/acuarela/leyenda-cuento-9x16.mp4" },
+    poster: "/media/acuarela/leyenda-cuento-poster-9x16.jpg",
+  },
+  landscape: {
+    src: { es: "/media/acuarela/leyenda-cuento-16x9.mp4", en: "/media/acuarela/leyenda-cuento-16x9.mp4" },
+    poster: "/media/acuarela/leyenda-cuento-poster-16x9.jpg",
+  },
   captions: { en: "/media/acuarela/leyenda-cuento-en.vtt", es: "/media/acuarela/leyenda-cuento-es.vtt" },
 };
 
@@ -22,6 +32,28 @@ export function LegendFilm() {
   const { sound } = useSite();
   const video = useRef<HTMLVideoElement>(null);
   const [cut, setCut] = useState<"portrait" | "landscape">("landscape");
+  const src = FILM[cut].src[lang];
+  // Where the previous file was, so a language or orientation switch carries on from the same moment.
+  const at = useRef(0);
+
+  useEffect(() => {
+    const v = video.current;
+    return () => {
+      if (v) at.current = v.currentTime;
+    };
+  }, [src]);
+
+  const resume = () => {
+    const v = video.current;
+    if (!v) return;
+    for (const track of Array.from(v.textTracks)) track.mode = track.language === lang ? "showing" : "disabled";
+    if (!at.current) return;
+    try {
+      v.currentTime = Math.min(at.current, v.duration - 0.1);
+    } catch {
+      /* not seekable yet */
+    }
+  };
 
   // Orientation is known only in the browser; swap the file when it changes.
   useEffect(() => {
@@ -37,7 +69,7 @@ export function LegendFilm() {
     if (!v) return;
     v.muted = !sound;
     if (sound) v.play().catch(() => {});
-  }, [sound, cut]);
+  }, [sound, src]);
 
   // Show only the track in the current language.
   useEffect(() => {
@@ -59,15 +91,16 @@ export function LegendFilm() {
     const els = Array.from(v.querySelectorAll("track"));
     els.forEach((el) => el.addEventListener("load", place));
     return () => els.forEach((el) => el.removeEventListener("load", place));
-  }, [lang, cut]);
+  }, [lang, src]);
 
   return (
     <section id="hero" className="film legfilm">
       <video
-        key={cut}
+        key={cut + src}
         ref={video}
         className="bg"
-        src={FILM[cut].src}
+        src={src}
+        onLoadedMetadata={resume}
         poster={FILM[cut].poster}
         autoPlay
         muted
