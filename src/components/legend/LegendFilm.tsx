@@ -7,17 +7,14 @@ import { SoundButton } from "@/components/SoundButton";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 
-/**
- * One narration per language: Venezuelan Spanish for "es", British English for "en".
- * Until the English cut exists, "en" points at the Spanish files.
- */
+/** One narration per language: Venezuelan Spanish for "es", British English for "en". */
 const FILM = {
   portrait: {
-    src: { es: "/media/acuarela/leyenda-cuento-9x16.mp4", en: "/media/acuarela/leyenda-cuento-9x16.mp4" },
+    src: { es: "/media/acuarela/leyenda-cuento-9x16.mp4", en: "/media/acuarela/leyenda-cuento-9x16-en.mp4" },
     poster: "/media/acuarela/leyenda-cuento-poster-9x16.jpg",
   },
   landscape: {
-    src: { es: "/media/acuarela/leyenda-cuento-16x9.mp4", en: "/media/acuarela/leyenda-cuento-16x9.mp4" },
+    src: { es: "/media/acuarela/leyenda-cuento-16x9.mp4", en: "/media/acuarela/leyenda-cuento-16x9-en.mp4" },
     poster: "/media/acuarela/leyenda-cuento-poster-16x9.jpg",
   },
   captions: { en: "/media/acuarela/leyenda-cuento-en.vtt", es: "/media/acuarela/leyenda-cuento-es.vtt" },
