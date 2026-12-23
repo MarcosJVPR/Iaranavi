@@ -8,7 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 
 const SRC = {
-  portrait: { loop: "/media/ep1-loop-v4.mp4", sound: "/media/ep1-sound-v4.mp4" },
+  portrait: { loop: "/media/ep1-loop-v5.mp4", sound: "/media/ep1-sound-v5.mp4" },
   landscape: { loop: "/media/ep1-loop5.mp4", sound: "/media/ep1-sound5.mp4" },
 };
 
