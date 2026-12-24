@@ -17,7 +17,8 @@ export const HOME_HERO: {
   video: { portrait?: HeroFilm; landscape?: HeroFilm };
 } = {
   video: {
-    portrait: { src: "/media/acuarela/inicio-loop-9x16.mp4", poster: "/media/acuarela/inicio-poster-9x16.jpg" },
+    portrait: { src: "/media/acuarela/inicio-pareja-loop-9x16.mp4", poster: "/media/acuarela/inicio-pareja-poster-9x16.jpg", tone: "light" },
+    landscape: { src: "/media/acuarela/inicio-pareja-loop-16x9.mp4", poster: "/media/acuarela/inicio-pareja-poster-16x9.jpg", tone: "light" },
   },
   photos: [
     { cut: "w", src: "/media/w-front.jpg", position: "50% 30%" },
