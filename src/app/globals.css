@@ -174,6 +174,10 @@ h3{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;font-si
 form.wl{display:flex;margin-top:12px}
 form.wl input{flex:1;font:inherit;font-size:16px;min-height:52px;border:1px solid var(--bk);border-right:0;background:transparent;padding:0 14px}
 form.wl button{min-height:52px;padding:0 18px;background:var(--bk);color:var(--iv);border:0;font-weight:400}
+form.wl button:disabled{opacity:.6}
+.wlc{display:flex;gap:8px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.wlc input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--bk)}
+#wlmsg{margin:0 0 8px;min-height:1em}
 details{border-top:1px solid var(--ln)}
 details:last-of-type{border-bottom:1px solid var(--ln)}
 summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:400}
