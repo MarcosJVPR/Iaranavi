@@ -5,7 +5,6 @@ import { ButtonDesign } from "@/components/product/ButtonDesign";
 import { Codes } from "@/components/product/Codes";
 import { Gallery } from "@/components/product/Gallery";
 import { Unboxing } from "@/components/product/Unboxing";
-import { View360Band } from "@/components/product/View360Band";
 
 export const metadata: Metadata = { title: "Huehanna · IARANAVI" };
 
@@ -19,7 +18,6 @@ export default function HuehannaPage() {
       <HomeMarquee />
       <Unboxing />
       <Codes />
-      <View360Band />
       <ButtonDesign />
     </main>
   );
