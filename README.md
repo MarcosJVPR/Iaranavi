@@ -30,11 +30,9 @@ src/
     motion/            reveal, word-by-word text, kinetic titles, marquee
     viewer/            3D garment (geometry + baked knit maps), scene and React UI
   content/             films, map pins, product data and legal texts
-  app/api/             waitlist, confirmation and keep-alive routes
   hooks/               in-view, scroll-pinned progress, countdown
   lib/                 language and site-wide state (React context)
 public/media/          films and images
-supabase/              waitlist table (SQL)
 ```
 
 ## Run locally
@@ -45,15 +43,3 @@ npm run dev
 ```
 
 Then open http://localhost:3000. `npm run build`, `npm run lint` and `npm run typecheck` check the project.
-
-## Waitlist
-
-The product page can collect emails for the presale notice. The browser posts to `/api/waitlist`, which validates the address and consent, filters bots (hidden field, fill time, per-address throttle) and writes to a Supabase table with the server-side secret key. The table has row level security on and no policies, so it cannot be read or written with public keys. Repeated addresses are ignored. Each entry stores the consent text, language and a confirmation token for double opt-in (`/api/waitlist/confirm?token=…`), ready for when confirmation emails are sent.
-
-Setup:
-
-1. Create a Supabase project and run `supabase/waitlist.sql` in its SQL editor.
-2. In Vercel, add the variables from `.env.example`: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`, and `NEXT_PUBLIC_WAITLIST_OPEN=1` to show the form.
-3. A daily Vercel Cron call to `/api/keepalive` keeps the free Supabase project active.
-
-Without `NEXT_PUBLIC_WAITLIST_OPEN=1` the page keeps the "opens soon" line.
