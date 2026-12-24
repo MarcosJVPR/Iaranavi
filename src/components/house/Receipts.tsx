@@ -21,7 +21,7 @@ export function Receipts() {
       <div className="film">
         <Image
           className="bg drift"
-          src="/media/tejido-macro.jpg"
+          src="/media/tepuy/punto-boton-II.jpg"
           alt=""
           fill
           sizes="(max-width:820px) 100vw, 50vw"

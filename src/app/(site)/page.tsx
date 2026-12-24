@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { FilmStrip } from "@/components/home/FilmStrip";
-import { Hero } from "@/components/home/Hero";
+import { HeroLook } from "@/components/home/HeroLook";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
-import { KnitZoom } from "@/components/home/KnitZoom";
-import { Pieces } from "@/components/home/Pieces";
+import { LegendEntry } from "@/components/home/LegendEntry";
+import { LookScreens } from "@/components/home/LookScreens";
+import { ProductPair } from "@/components/home/ProductPair";
 import { SplitText } from "@/components/motion/SplitText";
 import { MARQUEE_HOUSE } from "@/content/marquee";
 import { Marquee } from "@/components/motion/Marquee";
@@ -14,17 +15,11 @@ const storyStyle = { fontSize: "clamp(26px,3.6vw,44px)", marginBottom: 22 };
 export default function HomePage() {
   return (
     <main id="inicio">
-      <Hero />
+      <LookScreens />
+      <ProductPair />
+      <HeroLook />
+      <LegendEntry />
       <HomeMarquee />
-
-      <section className="band">
-        <div className="wrap">
-          <SplitText en="Huehanna are the first people of the *Watunna*." es="Huehanna son los primeros del *Watunna*." />
-        </div>
-      </section>
-
-      <KnitZoom />
-      <Pieces />
       <FilmStrip />
 
       <section className="split dark">

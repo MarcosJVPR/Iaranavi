@@ -32,7 +32,7 @@ export function Codes() {
           </Up>
           <Up>
             <Image
-              src="/media/tejido-macro.jpg"
+              src="/media/tepuy/punto-boton-II.jpg"
               alt=""
               width={64}
               height={64}

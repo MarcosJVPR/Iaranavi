@@ -41,7 +41,7 @@ export function Legend() {
   return (
     <div className="leg">
       <div className="stage" id="stage" aria-hidden="true" data-s={scene} style={{ background: STAGE_BG[scene] }}>
-        <Image className="lgbg" src="/media/fondo-leyenda.jpg" alt="" fill sizes="100vw" />
+        <Image className="lgbg" src="/media/fondo-leyenda-noche.jpg" alt="" fill sizes="100vw" />
         <div className="lgtint" />
       </div>
       <div className="scenes">
