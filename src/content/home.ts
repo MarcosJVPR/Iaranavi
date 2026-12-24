@@ -21,8 +21,8 @@ export const HOME_HERO: {
     landscape: { src: "/media/acuarela/inicio-pareja-loop-16x9.mp4", poster: "/media/acuarela/inicio-pareja-poster-16x9.jpg", tone: "light" },
   },
   photos: [
-    { cut: "w", src: "/media/w-front.jpg", position: "50% 30%" },
-    { cut: "m", src: "/media/m-front.jpg", position: "50% 30%" },
+    { cut: "w", src: "/media/tepuy/ficha-mujer.jpg", position: "50% 30%" },
+    { cut: "m", src: "/media/tepuy/ficha-hombre.jpg", position: "50% 30%" },
   ],
 };
 
@@ -33,6 +33,8 @@ export interface LookScreen {
   /** CSS object-position, plus an optional zoom for close-ups. */
   position?: string;
   zoom?: number;
+  /** Where the zoom grows from (default: upper left). */
+  zoomOrigin?: string;
   /** "seal" shows a cut-out object centred on black. */
   kind?: "photo" | "seal";
   eyebrow: Bi;
@@ -62,17 +64,18 @@ export const HOME_SCREENS: readonly LookScreen[] = [
   },
   {
     id: "punto",
-    src: "/media/tejido-macro.jpg",
-    position: "30% 0",
-    zoom: 1.35,
+    src: "/media/tepuy/punto-boton-II.jpg",
+    position: "50% 100%",
+    zoom: 1.2,
+    zoomOrigin: "50% 100%",
     eyebrow: ["The knit", "El punto"],
     title: ["Ye'kwana basketry", "Cestería ye'kwana"],
     link: ["See the relief", "Ver el relieve"],
   },
   {
     id: "ella",
-    src: "/media/w-back.jpg",
-    position: "50% 0",
+    src: "/media/tepuy/ella-espalda.jpg",
+    slides: [{ src: "/media/tepuy/ella-espalda.jpg", wide: "/media/tepuy/ella-espalda-16x9.jpg", position: "50% 30%" }],
         eyebrow: ["For her", "Para ella"],
     title: ["Huehanna", "Huehanna"],
     link: ["Reserve", "Reservar"],
@@ -92,6 +95,6 @@ export const HOME_SCREENS: readonly LookScreen[] = [
 
 /** The two pieces side by side, under the screens. */
 export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: string }[] = [
-  { cut: "w", src: "/media/w-front.jpg", label: ["Women", "Mujer"], colour: ["Black", "Negro"], price: "245 €" },
-  { cut: "m", src: "/media/m-front.jpg", label: ["Men", "Hombre"], colour: ["Black · gold seal", "Negro · sello dorado"], price: "245 €" },
+  { cut: "w", src: "/media/tepuy/ficha-mujer.jpg", label: ["Women", "Mujer"], colour: ["Black", "Negro"], price: "245 €" },
+  { cut: "m", src: "/media/tepuy/ficha-hombre.jpg", label: ["Men", "Hombre"], colour: ["Black · gold seal", "Negro · sello dorado"], price: "245 €" },
 ];

@@ -15,7 +15,7 @@ export const FILMS: readonly Film[] = [
     label: ["Film 5", "Vídeo 5"],
     title: ["The knit", "El tejido"],
     text: ["Macro, raking light over the relief. 20 s.", "Macro, luz rasante sobre el relieve. 20 s."],
-    image: "/media/tejido-macro.jpg",
+    image: "/media/tepuy/punto-boton-II.jpg",
   },
   {
     label: ["Film 6", "Vídeo 6"],

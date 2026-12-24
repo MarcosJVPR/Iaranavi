@@ -10,29 +10,60 @@ import { useSite } from "@/lib/site";
 const HOLD_MS = 5000;
 
 /** Pictures that take turns with a slow fade; with reduced motion the first one stays. */
-function Slides({ slides, priority }: { slides: NonNullable<LookScreen["slides"]>; priority: boolean }) {
+function Slides({
+  slides,
+  priority,
+}: {
+  slides: NonNullable<LookScreen["slides"]>;
+  priority: boolean;
+}) {
   const [shown, setShown] = useState(0);
   useEffect(() => {
-    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setShown((i) => (i + 1) % slides.length), HOLD_MS);
+    if (
+      slides.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const id = window.setInterval(
+      () => setShown((i) => (i + 1) % slides.length),
+      HOLD_MS,
+    );
     return () => window.clearInterval(id);
   }, [slides.length]);
   return (
     <>
       {slides.map((sl, i) => (
         <div key={sl.src} className={i === shown ? "scrsl on" : "scrsl"}>
-          <Image className="scrtall" src={sl.src} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover", objectPosition: sl.position }} />
+          <Image
+            className="scrtall"
+            src={sl.src}
+            alt=""
+            fill
+            priority={priority && i === 0}
+            sizes="100vw"
+            style={{ objectFit: "cover", objectPosition: sl.position }}
+          />
           {/* Wide screens get the landscape take of the same shot. */}
-          <Image className="scrwide" src={sl.wide} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image
+            className="scrwide"
+            src={sl.wide}
+            alt=""
+            fill
+            priority={priority && i === 0}
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+          />
         </div>
       ))}
-      <div className="scrdots" style={{ ["--d" as string]: `${HOLD_MS}ms` }}>
-        {slides.map((sl, i) => (
-          <i key={sl.src} className={i === shown ? "on" : undefined}>
-            <b />
-          </i>
-        ))}
-      </div>
+      {slides.length > 1 && (
+        <div className="scrdots" style={{ ["--d" as string]: `${HOLD_MS}ms` }}>
+          {slides.map((sl, i) => (
+            <i key={sl.src} className={i === shown ? "on" : undefined}>
+              <b />
+            </i>
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -47,7 +78,12 @@ export function LookScreens() {
         const Title = i === 0 ? "h1" : "h2";
         const seal = s.kind === "seal";
         return (
-          <section key={s.id} id={i === 0 ? "hero" : undefined} className={seal ? "scr seal" : "scr"} data-hdr="dark">
+          <section
+            key={s.id}
+            id={i === 0 ? "hero" : undefined}
+            className={seal ? "scr seal" : "scr"}
+            data-hdr="dark"
+          >
             <div className="scrimg" aria-hidden="true">
               {s.slides ? (
                 <Slides slides={s.slides} priority={i === 0} />
@@ -62,7 +98,7 @@ export function LookScreens() {
                     objectFit: seal ? "contain" : "cover",
                     objectPosition: s.position ?? "50% 50%",
                     transform: s.zoom ? `scale(${s.zoom})` : undefined,
-                    transformOrigin: s.zoom ? "20% 0" : undefined,
+                    transformOrigin: s.zoom ? (s.zoomOrigin ?? "20% 0") : undefined,
                   }}
                 />
               )}

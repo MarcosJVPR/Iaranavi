@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 
 const PHOTOS = [
-  { src: "/media/m-front.jpg", alt: "Huehanna, men" },
-  { src: "/media/w-front.jpg", alt: "Huehanna, women" },
-  { src: "/media/w-back.jpg", alt: "Huehanna, back" },
+  { src: "/media/tepuy/galeria-hombre.jpg", alt: "Huehanna, men" },
+  { src: "/media/tepuy/galeria-mujer.jpg", alt: "Huehanna, women" },
+  { src: "/media/tepuy/galeria-espalda.jpg", alt: "Huehanna, back" },
 ];
 
 /** Stacked photos on desktop; a swipeable carousel with dots on phones. */
@@ -28,7 +28,7 @@ export function Gallery() {
         <div className="film">
           <Image
             className="bg drift"
-            src="/media/tejido-macro.jpg"
+            src="/media/tepuy/punto-boton-II.jpg"
             alt=""
             fill
             sizes="(max-width:860px) 100vw, 58vw"
