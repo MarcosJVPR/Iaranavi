@@ -2,9 +2,40 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_SCREENS } from "@/content/home";
+import { useEffect, useState } from "react";
+import { HOME_SCREENS, type LookScreen } from "@/content/home";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
+
+const HOLD_MS = 5000;
+
+/** Pictures that take turns with a slow fade; with reduced motion the first one stays. */
+function Slides({ slides, priority }: { slides: NonNullable<LookScreen["slides"]>; priority: boolean }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setShown((i) => (i + 1) % slides.length), HOLD_MS);
+    return () => window.clearInterval(id);
+  }, [slides.length]);
+  return (
+    <>
+      {slides.map((sl, i) => (
+        <div key={sl.src} className={i === shown ? "scrsl on" : "scrsl"}>
+          <Image src={sl.src} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover", objectPosition: sl.position }} />
+          {/* Wide screens: the whole tall picture, over a blurred wash of itself. */}
+          <Image className="scrfit" src={sl.src} alt="" fill sizes="(max-width:820px) 1px, 50vw" style={{ objectFit: "contain" }} />
+        </div>
+      ))}
+      <div className="scrdots" style={{ ["--d" as string]: `${HOLD_MS}ms` }}>
+        {slides.map((sl, i) => (
+          <i key={sl.src} className={i === shown ? "on" : undefined}>
+            <b />
+          </i>
+        ))}
+      </div>
+    </>
+  );
+}
 
 /** Home opening: a run of full-screen pictures, each with one line, one title and one link. */
 export function LookScreens() {
@@ -18,19 +49,23 @@ export function LookScreens() {
         return (
           <section key={s.id} id={i === 0 ? "hero" : undefined} className={`scr${seal ? " seal" : ""}${s.belowHeader ? " below" : ""}`}>
             <div className="scrimg" aria-hidden="true">
-              <Image
-                src={s.src}
-                alt=""
-                fill
-                priority={i === 0}
-                sizes={seal ? "(max-width:820px) 80vw, 520px" : "100vw"}
-                style={{
-                  objectFit: seal ? "contain" : "cover",
-                  objectPosition: s.position ?? "50% 50%",
-                  transform: s.zoom ? `scale(${s.zoom})` : undefined,
-                  transformOrigin: s.zoom ? "52% 44%" : undefined,
-                }}
-              />
+              {s.slides ? (
+                <Slides slides={s.slides} priority={i === 0} />
+              ) : (
+                <Image
+                  src={s.src}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes={seal ? "(max-width:820px) 80vw, 520px" : "100vw"}
+                  style={{
+                    objectFit: seal ? "contain" : "cover",
+                    objectPosition: s.position ?? "50% 50%",
+                    transform: s.zoom ? `scale(${s.zoom})` : undefined,
+                    transformOrigin: s.zoom ? "52% 44%" : undefined,
+                  }}
+                />
+              )}
             </div>
             <p className="screy">{pick(s.eyebrow)}</p>
             <Title className="scrti">{pick(s.title)}</Title>

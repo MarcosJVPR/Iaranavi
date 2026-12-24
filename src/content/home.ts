@@ -38,6 +38,8 @@ export interface LookScreen {
   eyebrow: Bi;
   title: Bi;
   link: Bi;
+  /** Several pictures that take turns, about every 5 s, under the same words. */
+  slides?: readonly { src: string; position: string }[];
   /** Which cut the link opens on the product page. */
   cut?: Cut;
   /** "button" draws a white box instead of an underlined link. */
@@ -49,8 +51,13 @@ export interface LookScreen {
 export const HOME_SCREENS: readonly LookScreen[] = [
   {
     id: "selva",
-    src: "/media/inicio/inicio-selva-nublada.jpg",
+    src: "/media/inicio/inicio-tepuy-1-de-pie.jpg",
     position: "50% 30%",
+    slides: [
+      { src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-tepuy-2-dron.jpg", position: "50% 40%" },
+      { src: "/media/inicio/inicio-tepuy-3-jersey.jpg", position: "50% 30%" },
+    ],
     eyebrow: ["Edition 01 · 150 pieces", "Edición 01 · 150 piezas"],
     title: ["Huehanna", "Huehanna"],
     link: ["Discover", "Descubrir"],

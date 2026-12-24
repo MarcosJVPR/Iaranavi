@@ -388,6 +388,18 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .scrimg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .scr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.3),transparent 16%,transparent 60%,rgba(0,0,0,.58))}
 .scr.below .scrimg{top:72px}
+.scrsl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.scrsl.on{opacity:1}
+.scrsl img{transform:scale(1.02);transition:transform 6.5s ease-out}
+.scrsl.on img{transform:scale(1.07)}
+.scrsl .scrfit{display:none}
+@media(min-width:821px){.scrsl img:first-child{filter:blur(28px) brightness(.55);transform:scale(1.15)!important}.scrsl .scrfit{display:block}}
+.scrdots{position:absolute;left:0;right:0;bottom:clamp(40px,6svh,56px);display:flex;gap:6px;justify-content:center;z-index:1}
+.scrdots i{position:relative;width:28px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.scrdots b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.scrdots i.on b{animation:scrfill var(--d) linear forwards}
+@keyframes scrfill{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.scrsl,.scrsl img{transition:none}.scrsl.on img{transform:scale(1.02)}.scrdots{display:none}}
 .scr.seal{background:#0d0c0b}.scr.seal::after{display:none}
 .scr.seal .scrimg{inset:auto;left:50%;top:44%;width:min(78vw,520px);aspect-ratio:1;transform:translate(-50%,-50%)}
 .scr.seal .screy{color:var(--au)}
@@ -397,7 +409,7 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .scr .ulink{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
 .scrbtn{display:inline-block;background:#fff;color:var(--bk);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:14px 28px;transition:background .3s,color .3s}
 .scrbtn:hover{background:var(--bk);color:#fff}
-@media(min-width:821px){.scr.below .scrimg{top:0}.scr:not(.seal) .scrimg img{object-position:50% 22%!important}#hero .scrimg img{object-position:50% 18%!important}}
+@media(min-width:821px){.scr.below .scrimg{top:0}.scr:not(.seal) .scrimg img{object-position:50% 22%!important}}
 
 /* the two pieces with price, Cartier-like */
 .ppair{background:#f6f3ec;padding:72px 18px 64px;text-align:center}
