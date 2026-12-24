@@ -26,26 +26,87 @@ export const HOME_HERO: {
   ],
 };
 
-export interface Tile {
+/** One full-screen picture on the home page: one small line, one title, one link. */
+export interface LookScreen {
+  id: string;
   src: string;
+  /** CSS object-position, plus an optional zoom for close-ups. */
+  position?: string;
+  zoom?: number;
+  /** "seal" shows a cut-out object centred on black. */
+  kind?: "photo" | "seal";
+  eyebrow: Bi;
   title: Bi;
-  detail: Bi;
-  /** "contain" for cut-out objects shown on the light tile. */
-  fit?: "contain";
+  link: Bi;
+  /** Which cut the link opens on the product page. */
+  cut?: Cut;
+  /** "button" draws a white box instead of an underlined link. */
+  linkStyle?: "line" | "button";
+  /** Keep the picture below the header (photos whose head sits at the very top). */
+  belowHeader?: boolean;
 }
 
-/** Product grid under the opening, one set per cut. */
-export const HOME_GRID: Record<Cut, readonly Tile[]> = {
-  w: [
-    { src: "/media/w-front.jpg", title: ["Huehanna", "Huehanna"], detail: ["Women · 245 €", "Mujer · 245 €"] },
-    { src: "/media/w-back.jpg", title: ["The back", "La espalda"], detail: ["Teardrop keyhole and gold bar", "Ojal en lágrima y barrita dorada"] },
-    { src: "/media/tejido-macro.jpg", title: ["The knit", "El tejido"], detail: ["Smartcel and silk, gauge 12", "Smartcel y seda, galga 12"] },
-    { src: "/media/box-closed.jpg", title: ["The box", "La caja"], detail: ["Numbered piece, 1 of 150", "Pieza numerada, 1 de 150"] },
-  ],
-  m: [
-    { src: "/media/m-front.jpg", title: ["Huehanna", "Huehanna"], detail: ["Men · 245 €", "Hombre · 245 €"] },
-    { src: "/media/boton-front.png", title: ["The seal", "El sello"], detail: ["Engraved gold bird button", "Botón del ave, latón dorado"], fit: "contain" },
-    { src: "/media/tejido-macro.jpg", title: ["The knit", "El tejido"], detail: ["Smartcel and silk, gauge 12", "Smartcel y seda, galga 12"] },
-    { src: "/media/box-closed.jpg", title: ["The box", "La caja"], detail: ["Numbered piece, 1 of 150", "Pieza numerada, 1 de 150"] },
-  ],
-};
+export const HOME_SCREENS: readonly LookScreen[] = [
+  {
+    id: "selva",
+    src: "/media/inicio/inicio-selva-nublada.jpg",
+    position: "50% 30%",
+    eyebrow: ["Edition 01 · 150 pieces", "Edición 01 · 150 piezas"],
+    title: ["Huehanna", "Huehanna"],
+    link: ["Discover", "Descubrir"],
+  },
+  {
+    id: "cuello",
+    src: "/media/m-front.jpg",
+    position: "52% 0",
+    zoom: 1.7,
+    eyebrow: ["The collar", "El cuello"],
+    title: ["Morrocoy collar", "Cuello de morrocoy"],
+    link: ["See the piece", "Ver la prenda"],
+    cut: "m",
+  },
+  {
+    id: "punto",
+    src: "/media/tejido-macro.jpg",
+    eyebrow: ["The knit", "El punto"],
+    title: ["Ye'kwana basketry", "Cestería ye'kwana"],
+    link: ["See the relief", "Ver el relieve"],
+  },
+  {
+    id: "ella",
+    src: "/media/w-back.jpg",
+    position: "50% 0",
+    belowHeader: true,
+    eyebrow: ["For her", "Para ella"],
+    title: ["Huehanna", "Huehanna"],
+    link: ["Shop", "Comprar"],
+    cut: "w",
+    linkStyle: "button",
+  },
+  {
+    id: "sello",
+    src: "/media/boton-front.png",
+    kind: "seal",
+    eyebrow: ["The seal", "El sello"],
+    title: ["The golden paují", "El paují dorado"],
+    link: ["Discover", "Descubrir"],
+    cut: "m",
+  },
+  {
+    id: "el",
+    src: "/media/m-front.jpg",
+    position: "50% 0",
+    belowHeader: true,
+    eyebrow: ["For him", "Para él"],
+    title: ["Huehanna", "Huehanna"],
+    link: ["Shop", "Comprar"],
+    cut: "m",
+    linkStyle: "button",
+  },
+];
+
+/** The two pieces side by side, under the screens. */
+export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: string }[] = [
+  { cut: "w", src: "/media/w-front.jpg", label: ["Women", "Mujer"], colour: ["Black", "Negro"], price: "245 €" },
+  { cut: "m", src: "/media/m-front.jpg", label: ["Men", "Hombre"], colour: ["Black · gold seal", "Negro · sello dorado"], price: "245 €" },
+];

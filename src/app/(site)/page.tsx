@@ -4,7 +4,8 @@ import { HeroLook } from "@/components/home/HeroLook";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
 import { KnitZoom } from "@/components/home/KnitZoom";
 import { LegendEntry } from "@/components/home/LegendEntry";
-import { ProductGrid } from "@/components/home/ProductGrid";
+import { LookScreens } from "@/components/home/LookScreens";
+import { ProductPair } from "@/components/home/ProductPair";
 import { SplitText } from "@/components/motion/SplitText";
 import { MARQUEE_HOUSE } from "@/content/marquee";
 import { Marquee } from "@/components/motion/Marquee";
@@ -15,8 +16,9 @@ const storyStyle = { fontSize: "clamp(26px,3.6vw,44px)", marginBottom: 22 };
 export default function HomePage() {
   return (
     <main id="inicio">
+      <LookScreens />
+      <ProductPair />
       <HeroLook />
-      <ProductGrid />
       <LegendEntry />
       <HomeMarquee />
       <KnitZoom />

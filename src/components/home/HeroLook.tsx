@@ -8,8 +8,8 @@ import { useLang } from "@/lib/i18n";
 import { useSite, type Cut } from "@/lib/site";
 
 /**
- * Home opening: the piece worn, full screen, with a short title and links to
- * each cut. Photos side by side on wide screens; on phones they cross-fade.
+ * The pair walking in the watercolour, full screen, with links to each cut.
+ * Photos side by side on wide screens; on phones they cross-fade.
  */
 export function HeroLook() {
   const { t } = useLang();
@@ -27,13 +27,6 @@ export function HeroLook() {
     return () => mq.removeEventListener("change", pickFilm);
   }, [video]);
 
-  // A pale film needs the transparent header in dark ink too.
-  useEffect(() => {
-    const light = film?.tone === "light";
-    document.body.classList.toggle("hero-light", light);
-    return () => document.body.classList.remove("hero-light");
-  }, [film]);
-
   useEffect(() => {
     if (film || photos.length < 2) return;
     const id = window.setInterval(() => setShown((i) => (i + 1) % photos.length), 5000);
@@ -43,7 +36,7 @@ export function HeroLook() {
   const go = (cut: Cut) => () => setCut(cut);
 
   return (
-    <section id="hero" className={film?.tone === "light" ? "film look light" : "film look"}>
+    <section id="pareja" className={film?.tone === "light" ? "film look light" : "film look"}>
       {film ? (
         <video key={film.src} className="bg" src={film.src} poster={film.poster} autoPlay muted loop playsInline preload="auto" />
       ) : (
@@ -60,7 +53,7 @@ export function HeroLook() {
       )}
       <div className="hshade" />
       <div className="lookcap">
-        <h1>Huehanna</h1>
+        <h2>Huehanna</h2>
         <p>{t("Turtleneck · 150 numbered pieces", "Cuello de morrocoy · 150 piezas numeradas")}</p>
         <nav className="lookln">
           <Link href="/huehanna" onClick={go("w")}>{t("For her", "Para ella")}</Link>

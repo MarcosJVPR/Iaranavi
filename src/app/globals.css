@@ -30,6 +30,9 @@ header.solid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:
 .hr{justify-self:end}
 .ib{background:none;border:0;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;font-size:13px;font-weight:400}
 .bag b{font-size:11px;color:var(--au);margin-left:4px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#lg{font-size:12px;letter-spacing:.12em}
 
 /* menu */
 #menu{position:fixed;inset:0;z-index:30;background:var(--bk);color:var(--iv);padding:84px max(6vw,20px) 32px;display:flex;flex-direction:column;gap:4px;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
@@ -358,43 +361,59 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .legal h2{font-family:var(--f-sans),system-ui,sans-serif;font-weight:500;text-transform:none;letter-spacing:0}
 
 /* home opening: the piece worn, Prada-style */
-#hero.look{justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 56px}
+.look{height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 56px}
 .lookph{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr}
 .lookph>div{position:relative;overflow:hidden}
 .lookbleed{position:absolute;inset:0 -6px}
 @media(max-width:820px){.lookph{display:block;top:clamp(64px,9svh,84px)}.lookph>div{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.lookph>div.on{opacity:1}}
-.lookcap h1{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(42px,6vw,76px);line-height:1;margin:0}
+.lookcap h2{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(42px,6vw,76px);line-height:1;margin:0}
 .lookcap p{margin:10px 0 16px;font-size:14px;color:#e4ddcd}
 /* pale watercolour film: dark ink, title up in the sky */
 /* pale watercolour film: the words sit low, light on a soft shadow, Hermès-style; the header stays dark ink */
-#hero.look.light{color:#fff;padding-bottom:clamp(30px,5svh,48px)}
-#hero.look.light .hshade{background:linear-gradient(transparent 52%,rgba(12,11,9,.34) 70%,rgba(12,11,9,.74))}
-#hero.look.light .lookcap p{color:#eee6d6;margin:8px 0 12px}
+.look.light{color:#fff;padding-bottom:clamp(30px,5svh,48px)}
+.look.light .hshade{background:linear-gradient(transparent 52%,rgba(12,11,9,.34) 70%,rgba(12,11,9,.74))}
+.look.light .lookcap p{color:#eee6d6;margin:8px 0 12px}
 @media(min-width:821px){
-  #hero.look.light{align-items:flex-start;text-align:left;padding:0 clamp(28px,5vw,72px) clamp(40px,7svh,72px)}
-  #hero.look.light .hshade{background:radial-gradient(120% 90% at 0 100%,rgba(12,11,9,.66),rgba(12,11,9,.28) 38%,transparent 60%)}
-  #hero.look.light .lookln{justify-content:flex-start}
+  .look.light{align-items:flex-start;text-align:left;padding:0 clamp(28px,5vw,72px) clamp(40px,7svh,72px)}
+  .look.light .hshade{background:radial-gradient(120% 90% at 0 100%,rgba(12,11,9,.66),rgba(12,11,9,.28) 38%,transparent 60%)}
+  .look.light .lookln{justify-content:flex-start}
 }
-body.hero-light header:not(.solid){color:var(--bk)}
 .lookln{display:flex;gap:28px;justify-content:center}
 .lookln a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:6px 1px 3px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s}
 .lookln a:hover{background-size:0 1px;background-position:100% 100%}
 
-/* product grid */
-.pgrid{background:#f6f3ec;padding:56px 0 2px;text-align:center}
-.pgintro{max-width:34em;margin:0 auto 22px;padding:0 20px;font-size:15px;color:#3b3832}
-.pgtabs{display:flex;gap:26px;justify-content:center;margin-bottom:26px}
-.pgtabs button{background:none;border:0;padding:4px 1px;font-size:14px;color:var(--mu);border-bottom:1px solid transparent}
-.pgtabs button.on{color:var(--bk);border-bottom-color:var(--bk)}
-.pgcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
-@media(max-width:820px){.pgcells{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pgcell{display:block;text-decoration:none;background:#f6f3ec;padding-bottom:22px}
-.pgimg{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ebe6db}
-.pgimg img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-.pgcell:hover .pgimg img{transform:scale(1.04)}
-.pgimg.fit img{padding:22%}
-.pgcell b{display:block;margin-top:12px;font-weight:500;font-size:13px}
-.pgcell span{display:block;font-size:12px;color:var(--mu)}
+/* home opening: full-screen pictures, one line, one title, one link (Hermès / Chanel) */
+.scr{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 24px clamp(92px,13svh,124px);color:#fff;background:#5d4c40}
+#hero.scr{align-items:center;text-align:center;padding:0 24px clamp(92px,13svh,124px)}
+.scrimg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.scr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.3),transparent 16%,transparent 60%,rgba(0,0,0,.58))}
+.scr.below .scrimg{top:72px}
+.scr.seal{background:#0d0c0b}.scr.seal::after{display:none}
+.scr.seal .scrimg{inset:auto;left:50%;top:44%;width:min(78vw,520px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.scr.seal .screy{color:var(--au)}
+.screy{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin:0 0 10px}
+.scrti{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:1;margin:0 0 18px;font-size:clamp(34px,5vw,64px)}
+#hero .scrti{font-size:clamp(44px,6.4vw,84px)}
+.scr .ulink{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.scrbtn{display:inline-block;background:#fff;color:var(--bk);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:14px 28px;transition:background .3s,color .3s}
+.scrbtn:hover{background:var(--bk);color:#fff}
+@media(min-width:821px){.scr.below .scrimg{top:0}.scr:not(.seal) .scrimg img{object-position:50% 22%!important}#hero .scrimg img{object-position:50% 18%!important}}
+
+/* the two pieces with price, Cartier-like */
+.ppair{background:#f6f3ec;padding:72px 18px 64px;text-align:center}
+.ppair h2{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(30px,3.4vw,44px);margin:0}
+.ppintro{color:#3b3832;font-size:14px;margin:10px 0 28px}
+.ppcells{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin:0 auto}
+.ppcell{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--bk)}
+.ppimg{position:relative;width:100%;aspect-ratio:3/4;background:#ece6d8;overflow:hidden}
+.ppimg img{transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.ppcell:hover .ppimg img{transform:scale(1.04)}
+.ppimg>span{position:absolute;top:8px;left:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:#f6f3ec;padding:3px 6px}
+.ppcell b{font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+.ppcol{font-size:12px;color:var(--mu)}
+.pppr{font-size:13px;font-weight:500;margin:6px 0 12px}
+.ppsel{align-self:stretch;border:1px solid var(--bk);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:11px 4px;transition:background .3s,color .3s}
+.ppcell:hover .ppsel{background:var(--bk);color:#f6f3ec}
 
 /* door to the legend */
 .legentry{min-height:80svh;display:flex;align-items:center;text-align:center;padding:90px 0}
