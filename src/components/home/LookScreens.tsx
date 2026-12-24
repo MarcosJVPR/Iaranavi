@@ -47,7 +47,7 @@ export function LookScreens() {
         const Title = i === 0 ? "h1" : "h2";
         const seal = s.kind === "seal";
         return (
-          <section key={s.id} id={i === 0 ? "hero" : undefined} className={`scr${seal ? " seal" : ""}${s.belowHeader ? " below" : ""}`}>
+          <section key={s.id} id={i === 0 ? "hero" : undefined} className={seal ? "scr seal" : "scr"} data-hdr="dark">
             <div className="scrimg" aria-hidden="true">
               {s.slides ? (
                 <Slides slides={s.slides} priority={i === 0} />
@@ -62,7 +62,7 @@ export function LookScreens() {
                     objectFit: seal ? "contain" : "cover",
                     objectPosition: s.position ?? "50% 50%",
                     transform: s.zoom ? `scale(${s.zoom})` : undefined,
-                    transformOrigin: s.zoom ? "52% 44%" : undefined,
+                    transformOrigin: s.zoom ? "20% 0" : undefined,
                   }}
                 />
               )}

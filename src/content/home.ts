@@ -44,8 +44,6 @@ export interface LookScreen {
   cut?: Cut;
   /** "button" draws a white box instead of an underlined link. */
   linkStyle?: "line" | "button";
-  /** Keep the picture below the header (photos whose head sits at the very top). */
-  belowHeader?: boolean;
 }
 
 export const HOME_SCREENS: readonly LookScreen[] = [
@@ -63,18 +61,10 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     link: ["Discover", "Descubrir"],
   },
   {
-    id: "cuello",
-    src: "/media/m-front.jpg",
-    position: "52% 0",
-    zoom: 1.7,
-    eyebrow: ["The collar", "El cuello"],
-    title: ["Morrocoy collar", "Cuello de morrocoy"],
-    link: ["See the piece", "Ver la prenda"],
-    cut: "m",
-  },
-  {
     id: "punto",
     src: "/media/tejido-macro.jpg",
+    position: "30% 0",
+    zoom: 1.35,
     eyebrow: ["The knit", "El punto"],
     title: ["Ye'kwana basketry", "Cestería ye'kwana"],
     link: ["See the relief", "Ver el relieve"],
@@ -83,10 +73,9 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     id: "ella",
     src: "/media/w-back.jpg",
     position: "50% 0",
-    belowHeader: true,
-    eyebrow: ["For her", "Para ella"],
+        eyebrow: ["For her", "Para ella"],
     title: ["Huehanna", "Huehanna"],
-    link: ["Shop", "Comprar"],
+    link: ["Reserve", "Reservar"],
     cut: "w",
     linkStyle: "button",
   },
@@ -98,17 +87,6 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     title: ["The golden paují", "El paují dorado"],
     link: ["Discover", "Descubrir"],
     cut: "m",
-  },
-  {
-    id: "el",
-    src: "/media/m-front.jpg",
-    position: "50% 0",
-    belowHeader: true,
-    eyebrow: ["For him", "Para él"],
-    title: ["Huehanna", "Huehanna"],
-    link: ["Shop", "Comprar"],
-    cut: "m",
-    linkStyle: "button",
   },
 ];
 

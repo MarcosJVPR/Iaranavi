@@ -2,7 +2,6 @@ import Image from "next/image";
 import { FilmStrip } from "@/components/home/FilmStrip";
 import { HeroLook } from "@/components/home/HeroLook";
 import { HomeMarquee } from "@/components/home/HomeMarquee";
-import { KnitZoom } from "@/components/home/KnitZoom";
 import { LegendEntry } from "@/components/home/LegendEntry";
 import { LookScreens } from "@/components/home/LookScreens";
 import { ProductPair } from "@/components/home/ProductPair";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <HeroLook />
       <LegendEntry />
       <HomeMarquee />
-      <KnitZoom />
       <FilmStrip />
 
       <section className="split dark">

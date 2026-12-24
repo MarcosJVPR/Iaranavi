@@ -110,15 +110,6 @@ h3{font-family:var(--f-display),var(--f-sans),sans-serif;font-weight:400;font-si
 .step.on{opacity:1;transform:none}
 
 /* zoom section */
-#zoom{height:420svh}
-#zoom .pin-in{background:var(--bk);color:var(--iv)}
-#zoom .zg{position:absolute;inset:0}
-#zoom .zg svg{width:100%;height:100%}
-#zoom .cap{left:max(6vw,20px);right:max(6vw,20px);bottom:16svh;max-width:26em}
-#zoom .cap p{font-family:var(--f-display),var(--f-sans),sans-serif;font-size:clamp(26px,4vw,46px);line-height:1.12;margin:0 0 10px}
-#zoom .cap span{font-size:14px;color:#cfc8b8}
-#zoom .bar{position:absolute;left:max(6vw,20px);right:max(6vw,20px);top:80px;height:1px;background:#3a3731}
-#zoom .bar i{display:block;height:100%;background:var(--au);width:calc(var(--p,0)*100%)}
 
 /* film strip */
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,560px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
@@ -278,16 +269,6 @@ details p{margin:0 0 14px}
 #hero{justify-content:flex-end;align-items:flex-start;text-align:left;padding:0 max(5vw,20px) 120px}
 #hero .kin{font-size:clamp(48px,10vw,128px)}
 #hero .sub{margin:12px 0 18px}
-#zoom .zg{position:absolute;inset:0}
-#zoom .zA{transform:scale(calc(1 + var(--p,0)*7));transform-origin:50% 44%}
-#zoom .zA img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-#zoom .zB{opacity:clamp(0,calc((var(--p,0) - .3)*6),1);transform:scale(calc(.8 + var(--p,0)*1.2))}
-#zoom .zB img{width:100%;height:100%;object-fit:cover;filter:brightness(1.12) contrast(1.05)}
-#zoom .pin-in::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(8,8,7,.78));pointer-events:none;z-index:1}
-#zoom .cap,#zoom .bar{z-index:2}
-#zoom .cap p,#zoom .cap span{text-shadow:0 1px 18px rgba(0,0,0,.9)}
-#zoom .cap span{color:#efe9da}
-#zoom .zC{width:100%;height:100%;opacity:clamp(0,calc((var(--p,0) - .66)*6),1);background:#0d0d0c}
 
 /* legal pages */
 .legal{background:var(--iv);color:var(--bk);padding:120px max(5vw,16px) 80px}
@@ -324,7 +305,6 @@ footer a:hover{color:var(--au)}
 /* gold for details that sit on dark */
 .mq{border-color:rgba(201,162,74,.45)}
 .snav button,.snd{border-color:rgba(201,162,74,.7);color:var(--au)}
-#zoom .bar{background:rgba(201,162,74,.3)}
 .wa{border-color:var(--au);color:var(--au)}
 #buy{border:1px solid rgba(201,162,74,.6)}
 .dark .seg button{border-color:rgba(201,162,74,.6);color:var(--iv);background:transparent}
@@ -355,7 +335,7 @@ em,i{font-family:inherit}
 .bod,#menu a,.kin,.mq span,h2,h3,.piece .meta b,.legal h1{text-transform:uppercase;letter-spacing:.02em}
 h3{font-size:clamp(24px,2.4vw,28px)}
 .mq span{font-size:clamp(24px,3vw,34px)}
-.big,#zoom .cap p,#box .step p{font-family:var(--f-sans),system-ui,sans-serif;font-weight:400;letter-spacing:-.015em;font-stretch:92%}
+.big,#box .step p{font-family:var(--f-sans),system-ui,sans-serif;font-weight:400;letter-spacing:-.015em;font-stretch:92%}
 .big em{font-style:normal}
 .count b,.cd b{font-family:var(--f-sans),system-ui,sans-serif;font-weight:500;letter-spacing:.02em}
 .legal h2{font-family:var(--f-sans),system-ui,sans-serif;font-weight:500;text-transform:none;letter-spacing:0}
@@ -387,7 +367,6 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 #hero.scr{align-items:center;text-align:center;padding:0 24px clamp(92px,13svh,124px)}
 .scrimg{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .scr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.3),transparent 16%,transparent 60%,rgba(0,0,0,.58))}
-.scr.below .scrimg{top:72px}
 .scrsl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .scrsl.on{opacity:1}
 .scrsl img{transform:scale(1.02);transition:transform 6.5s ease-out}
@@ -409,7 +388,7 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .scr .ulink{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
 .scrbtn{display:inline-block;background:#fff;color:var(--bk);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:14px 28px;transition:background .3s,color .3s}
 .scrbtn:hover{background:var(--bk);color:#fff}
-@media(min-width:821px){.scr.below .scrimg{top:0}.scr:not(.seal) .scrimg img{object-position:50% 22%!important}}
+@media(min-width:821px){.scr:not(.seal) .scrimg img{object-position:50% 22%!important}}
 
 /* the two pieces with price, Cartier-like */
 .ppair{background:#f6f3ec;padding:72px 18px 64px;text-align:center}

@@ -45,7 +45,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       const vh = window.innerHeight;
       const dh = document.documentElement.scrollHeight - vh;
       document.body.style.setProperty("--sp", String(dh > 0 ? y / dh : 0));
-      const dark = (pathname === "/" && y < vh * 0.85) || pathname === "/leyenda";
+      // Transparent while the header sits over a full-screen picture marked data-hdr="dark".
+      const under = document.elementsFromPoint(window.innerWidth / 2, 70).some((el) => el.closest('[data-hdr="dark"]'));
+      const dark = (pathname === "/" && (y < vh * 0.85 || under)) || pathname === "/leyenda";
       setSolid(!dark);
       setBuyOn(pathname === "/" && y > vh * 0.9);
     };
