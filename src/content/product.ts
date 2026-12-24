@@ -16,4 +16,4 @@ export const TAKEN_NUMBERS: ReadonlySet<number> = new Set([1, 3, 7, 10, 21, 23, 
 export const pad3 = (n: number) => String(n).padStart(3, "0");
 
 /** Price of one piece: [English, Spanish]. */
-export const PRICE: Bi = ["€1,150", "1.150 €"];
+export const PRICE: Bi = ["€890", "890 €"];
