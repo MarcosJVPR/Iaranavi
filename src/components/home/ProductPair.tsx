@@ -23,7 +23,7 @@ export function ProductPair() {
             </div>
             <b>Huehanna</b>
             <span className="ppcol">{pick(p.colour)}</span>
-            <span className="pppr">{p.price}</span>
+            <span className="pppr">{pick(p.price)}</span>
             <span className="ppsel">{t("Choose size", "Elegir talla")}</span>
           </Link>
         ))}

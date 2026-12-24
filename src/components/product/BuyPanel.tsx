@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Segmented } from "@/components/Segmented";
-import { EDITION_SIZE, pad3, PRESALE_OPENS, SIZES, TAKEN_NUMBERS, type Size } from "@/content/product";
+import { EDITION_SIZE, pad3, PRESALE_OPENS, PRICE, SIZES, TAKEN_NUMBERS, type Size } from "@/content/product";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useLang } from "@/lib/i18n";
 import { useSite, type Cut } from "@/lib/site";
@@ -11,7 +11,7 @@ import { Waitlist } from "./Waitlist";
 
 /** Product details and presale controls: cut, size, numbered piece, countdown and waitlist. */
 export function BuyPanel() {
-  const { t, lang } = useLang();
+  const { t, lang, pick } = useLang();
   const { cut, setCut } = useSite();
   const [size, setSize] = useState<Size>("M");
   const [numberMode, setNumberMode] = useState<"next" | "pick">("next");
@@ -38,7 +38,7 @@ export function BuyPanel() {
       <div className="meter">
         <i id="met" style={{ width: "2%" }} />
       </div>
-      <p className="price">245 €</p>
+      <p className="price">{pick(PRICE)}</p>
 
       <div className="lbl">{t("Cut", "Corte")}</div>
       <Segmented<Cut>

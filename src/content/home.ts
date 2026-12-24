@@ -1,5 +1,6 @@
 import type { Bi } from "@/lib/i18n";
 import type { Cut } from "@/lib/site";
+import { PRICE } from "@/content/product";
 
 /**
  * Opening of the home page. A film plays in place of the photos where one exists
@@ -91,7 +92,7 @@ export const HOME_SCREENS: readonly LookScreen[] = [
 ];
 
 /** The two pieces side by side, under the screens. */
-export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: string }[] = [
-  { cut: "w", src: "/media/tepuy/ficha-mujer.jpg", label: ["Women", "Mujer"], colour: ["Black", "Negro"], price: "245 €" },
-  { cut: "m", src: "/media/tepuy/ficha-hombre.jpg", label: ["Men", "Hombre"], colour: ["Black · gold seal", "Negro · sello dorado"], price: "245 €" },
+export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: Bi }[] = [
+  { cut: "w", src: "/media/tepuy/ficha-mujer.jpg", label: ["Women", "Mujer"], colour: ["Black", "Negro"], price: PRICE },
+  { cut: "m", src: "/media/tepuy/ficha-hombre.jpg", label: ["Men", "Hombre"], colour: ["Black · gold seal", "Negro · sello dorado"], price: PRICE },
 ];
