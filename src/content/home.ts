@@ -56,7 +56,7 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     slides: [
       { src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", wide: "/media/inicio/inicio-tepuy-1-de-pie-16x9.jpg", position: "50% 30%" },
       { src: "/media/inicio/inicio-tepuy-2-dron.jpg", wide: "/media/inicio/inicio-tepuy-2-dron-16x9.jpg", position: "50% 40%" },
-      { src: "/media/inicio/inicio-tepuy-3-perfil.jpg", wide: "/media/inicio/inicio-tepuy-3-jersey-16x9.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-tepuy-3-perfil.jpg", wide: "/media/inicio/inicio-tepuy-3-perfil-16x9.jpg", position: "50% 30%" },
     ],
     eyebrow: ["Edition 01 · 150 pieces", "Edición 01 · 150 piezas"],
     title: ["Huehanna", "Huehanna"],
