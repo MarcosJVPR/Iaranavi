@@ -65,9 +65,6 @@ export const HOME_SCREENS: readonly LookScreen[] = [
   {
     id: "punto",
     src: "/media/tepuy/punto-boton-II.jpg",
-    position: "50% 100%",
-    zoom: 1.2,
-    zoomOrigin: "50% 100%",
     eyebrow: ["The knit", "El punto"],
     title: ["Ye'kwana basketry", "Cestería ye'kwana"],
     link: ["See the relief", "Ver el relieve"],
