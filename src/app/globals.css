@@ -392,8 +392,8 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .scrsl.on{opacity:1}
 .scrsl img{transform:scale(1.02);transition:transform 6.5s ease-out}
 .scrsl.on img{transform:scale(1.07)}
-.scrsl .scrfit{display:none}
-@media(min-width:821px){.scrsl img:first-child{filter:blur(28px) brightness(.55);transform:scale(1.15)!important}.scrsl .scrfit{display:block}}
+.scrsl .scrwide{display:none}
+@media(min-width:821px) and (min-aspect-ratio:1/1){.scrsl .scrtall{display:none}.scrsl .scrwide{display:block}}
 .scrdots{position:absolute;left:0;right:0;bottom:clamp(40px,6svh,56px);display:flex;gap:6px;justify-content:center;z-index:1}
 .scrdots i{position:relative;width:28px;height:2px;background:rgba(255,255,255,.35);overflow:hidden}
 .scrdots b{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}

@@ -39,7 +39,7 @@ export interface LookScreen {
   title: Bi;
   link: Bi;
   /** Several pictures that take turns, about every 5 s, under the same words. */
-  slides?: readonly { src: string; position: string }[];
+  slides?: readonly { src: string; position: string; wide: string }[];
   /** Which cut the link opens on the product page. */
   cut?: Cut;
   /** "button" draws a white box instead of an underlined link. */
@@ -54,9 +54,9 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     src: "/media/inicio/inicio-tepuy-1-de-pie.jpg",
     position: "50% 30%",
     slides: [
-      { src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", position: "50% 30%" },
-      { src: "/media/inicio/inicio-tepuy-2-dron.jpg", position: "50% 40%" },
-      { src: "/media/inicio/inicio-tepuy-3-jersey.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", wide: "/media/inicio/inicio-tepuy-1-de-pie-16x9.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-tepuy-2-dron.jpg", wide: "/media/inicio/inicio-tepuy-2-dron-16x9.jpg", position: "50% 40%" },
+      { src: "/media/inicio/inicio-tepuy-3-jersey.jpg", wide: "/media/inicio/inicio-tepuy-3-jersey-16x9.jpg", position: "50% 30%" },
     ],
     eyebrow: ["Edition 01 · 150 pieces", "Edición 01 · 150 piezas"],
     title: ["Huehanna", "Huehanna"],

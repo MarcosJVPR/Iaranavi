@@ -21,9 +21,9 @@ function Slides({ slides, priority }: { slides: NonNullable<LookScreen["slides"]
     <>
       {slides.map((sl, i) => (
         <div key={sl.src} className={i === shown ? "scrsl on" : "scrsl"}>
-          <Image src={sl.src} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover", objectPosition: sl.position }} />
-          {/* Wide screens: the whole tall picture, over a blurred wash of itself. */}
-          <Image className="scrfit" src={sl.src} alt="" fill sizes="(max-width:820px) 1px, 50vw" style={{ objectFit: "contain" }} />
+          <Image className="scrtall" src={sl.src} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover", objectPosition: sl.position }} />
+          {/* Wide screens get the landscape take of the same shot. */}
+          <Image className="scrwide" src={sl.wide} alt="" fill priority={priority && i === 0} sizes="100vw" style={{ objectFit: "cover" }} />
         </div>
       ))}
       <div className="scrdots" style={{ ["--d" as string]: `${HOLD_MS}ms` }}>
