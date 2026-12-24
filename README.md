@@ -53,7 +53,7 @@ The product page can collect emails for the presale notice. The browser posts to
 Setup:
 
 1. Create a Supabase project and run `supabase/waitlist.sql` in its SQL editor.
-2. In Vercel, add the variables from `.env.example`: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`, and `NEXT_PUBLIC_WAITLIST_OPEN=1` to show the form.
+2. In Vercel, add the variables from `.env.example`: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`, the four `LEGAL_` owner details (they publish `/privacidad`; sign-ups are refused without them), and `NEXT_PUBLIC_WAITLIST_OPEN=1` to show the form.
 3. A daily Vercel Cron call to `/api/keepalive` keeps the free Supabase project active.
 
 Without `NEXT_PUBLIC_WAITLIST_OPEN=1` the page keeps the "opens soon" line.
