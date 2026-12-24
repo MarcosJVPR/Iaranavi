@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { WAITLIST_OPEN } from "@/content/waitlist";
 import { useLang } from "@/lib/i18n";
 
 export function Footer() {
@@ -23,7 +22,6 @@ export function Footer() {
           <h4>{t("Help", "Ayuda")}</h4>
           <Link href="/casa">{t("Receipts", "Recibos")}</Link>
           <Link href="/huehanna">{t("Care", "Cuidados")}</Link>
-          {WAITLIST_OPEN && <Link href="/privacidad">{t("Legal and privacy", "Aviso legal y privacidad")}</Link>}
         </div>
         <div>
           <h4>{t("News", "Novedades")}</h4>

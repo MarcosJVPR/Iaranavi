@@ -1,39 +1,48 @@
-import type { LegalOwner } from "@/lib/legal";
+/* Legal text: draft pending review by a lawyer. Highlighted items are still to be filled in. */
 
-/* Legal notice and privacy. Owner details come from environment variables (see src/lib/legal.ts). */
-
-export function PrivacyES({ owner }: { owner: LegalOwner }) {
+export function PrivacyES() {
   return (
     <>
-      <h1>Aviso legal y privacidad</h1>
-      <h2>Titular</h2>
-      <p>{owner.name}, NIF {owner.taxId}, {owner.address}. Correo: <a href={`mailto:${owner.email}`}>{owner.email}</a>.</p>
+      <h1>Privacidad</h1>
+      <h2>Responsable</h2>
+      <p><mark>[Titular pendiente]</mark>, NIF <mark>[pendiente]</mark>, <mark>[dirección pendiente]</mark>, Madrid. Correo para privacidad: <mark>[pendiente]</mark>.</p>
       <h2>Qué datos usamos y para qué</h2>
-      <p><b>Lista de espera.</b> Tu correo, para avisarte cuando abra la preventa. Base: tu consentimiento, que das al marcar la casilla. Guardamos también el idioma, la fecha y el texto que aceptaste. Lo conservamos hasta que te des de baja.</p>
+      <ul>
+      <li><b>Lista de espera.</b> Tu correo, para avisarte cuando abra la preventa. Base: tu consentimiento. Lo guardamos hasta que te des de baja, que puedes hacer en cada correo.</li>
+      <li><b>Pedidos.</b> Nombre, correo, teléfono y dirección de envío, para preparar y entregar tu pieza y atenderte. Base: el contrato de compra. Las facturas se guardan el tiempo que exige la ley (6 años).</li>
+      <li><b>Pago.</b> Lo procesa Stripe. Nosotros no vemos ni guardamos los datos de tu tarjeta.</li>
+      <li><b>WhatsApp.</b> Si nos escribes por WhatsApp, Meta trata esos mensajes según su propia política.</li>
+      </ul>
       <h2>Con quién se comparten</h2>
-      <p>Solo con quien nos ayuda a dar el servicio: Supabase (base de datos, alojada en la Unión Europea) y Vercel (alojamiento de la web). Cuando un proveedor está fuera de la UE, trabaja con las garantías que exige el RGPD. No vendemos tus datos.</p>
+      <p>Solo con quien nos ayuda a darte el servicio: Vercel (alojamiento de la web), Stripe (pagos), <mark>[servicio de correo pendiente]</mark> y <mark>[transportista pendiente]</mark>. Algunos están fuera de la UE y trabajan con las garantías que exige el RGPD. No vendemos tus datos.</p>
       <h2>Cookies</h2>
-      <p>La web no usa cookies de publicidad ni de seguimiento. Solo recuerda en tu navegador el idioma que eliges.</p>
+      <p>La web no usa cookies de publicidad ni de seguimiento. Stripe usa cookies técnicas durante el pago para evitar fraudes. <mark>[Revisar si se añade analítica.]</mark></p>
       <h2>Tus derechos</h2>
-      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento cuando quieras, escribiendo a <a href={`mailto:${owner.email}`}>{owner.email}</a>. Si no estás conforme con nuestra respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento cuando quieras, escribiendo a <mark>[correo pendiente]</mark>. Si no estás conforme con nuestra respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
     </>
   );
 }
 
-export function PrivacyEN({ owner }: { owner: LegalOwner }) {
+export function PrivacyEN() {
   return (
     <>
-      <h1>Legal notice and privacy</h1>
-      <h2>Owner</h2>
-      <p>{owner.name}, tax ID {owner.taxId}, {owner.address}. Email: <a href={`mailto:${owner.email}`}>{owner.email}</a>.</p>
+      <h1>Privacy</h1>
+      <h2>Controller</h2>
+      <p><mark>[Owner pending]</mark>, tax ID <mark>[pending]</mark>, <mark>[address pending]</mark>, Madrid. Privacy email: <mark>[pending]</mark>.</p>
       <h2>What data we use and why</h2>
-      <p><b>Waitlist.</b> Your email, to tell you when the presale opens. Basis: your consent, given by ticking the box. We also keep the language, the date and the text you agreed to. We keep it until you unsubscribe.</p>
+      <ul>
+      <li><b>Waitlist.</b> Your email, to tell you when the presale opens. Basis: your consent. Kept until you unsubscribe, which you can do from any email.</li>
+      <li><b>Orders.</b> Name, email, phone and delivery address, to prepare and deliver your piece and help you. Basis: the purchase contract. Invoices are kept as long as the law requires (6 years).</li>
+      <li><b>Payment.</b> Handled by Stripe. We never see or store your card details.</li>
+      <li><b>WhatsApp.</b> If you write to us on WhatsApp, Meta handles those messages under its own policy.</li>
+      </ul>
       <h2>Who we share it with</h2>
-      <p>Only those who help us run the service: Supabase (database, hosted in the European Union) and Vercel (website hosting). Where a provider is outside the EU, it works under the safeguards the GDPR requires. We do not sell your data.</p>
+      <p>Only those who help us serve you: Vercel (website hosting), Stripe (payments), <mark>[email service pending]</mark> and <mark>[carrier pending]</mark>. Some are outside the EU and work under the safeguards the GDPR requires. We do not sell your data.</p>
       <h2>Cookies</h2>
-      <p>This site uses no advertising or tracking cookies. It only remembers the language you choose in your browser.</p>
+      <p>This site uses no advertising or tracking cookies. Stripe uses technical cookies during payment to prevent fraud. <mark>[Review if analytics is added.]</mark></p>
       <h2>Your rights</h2>
-      <p>You can ask for access, correction, deletion, objection, restriction and portability of your data, and withdraw consent at any time, by writing to <a href={`mailto:${owner.email}`}>{owner.email}</a>. If you are not satisfied with our answer, you can complain to the Spanish Data Protection Agency (aepd.es).</p>
+      <p>You can ask for access, correction, deletion, objection, restriction and portability of your data, and withdraw consent at any time, by writing to <mark>[email pending]</mark>. If you are not satisfied with our answer, you can complain to the Spanish Data Protection Agency (aepd.es).</p>
     </>
   );
 }
+

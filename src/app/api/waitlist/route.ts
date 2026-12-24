@@ -1,5 +1,4 @@
 import { WAITLIST_CONSENT } from "@/content/waitlist";
-import { getLegalOwner } from "@/lib/legal";
 import { addToWaitlist, EMAIL_RE, waitlistConfigured } from "@/lib/waitlist";
 
 const MIN_FILL_MS = 2500;
@@ -29,8 +28,7 @@ function sameOrigin(request: Request): boolean {
 }
 
 export async function POST(request: Request) {
-  // No sign-ups until the privacy page can be published with the owner details.
-  if (!waitlistConfigured() || !getLegalOwner()) return Response.json({ ok: false }, { status: 503 });
+  if (!waitlistConfigured()) return Response.json({ ok: false }, { status: 503 });
   if (!sameOrigin(request)) return Response.json({ ok: false }, { status: 403 });
 
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
