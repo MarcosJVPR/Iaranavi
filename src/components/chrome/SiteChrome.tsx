@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { PRICE } from "@/content/product";
 import { useLang } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 import { Footer } from "./Footer";
@@ -20,7 +21,7 @@ const LEGACY_HASHES = ["huehanna", "leyenda", "casa"];
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { t } = useLang();
+  const { t, pick } = useLang();
   const { toast, toastMessage, toastOn } = useSite();
   const [menuOpen, setMenuOpen] = useState(false);
   const [solid, setSolid] = useState(pathname !== "/" && pathname !== "/leyenda");
@@ -75,7 +76,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       {children}
       <Footer />
       <div id="buy" className={buyOn ? "on" : undefined}>
-        <span>{t("Huehanna · 245 € · 000/150", "Huehanna · 245 € · 000/150")}</span>
+        <span>{`Huehanna · ${pick(PRICE)} · 000/150`}</span>
         <Link href="/huehanna" id="buya">
           {t("Reserve", "Reservar")}
         </Link>
