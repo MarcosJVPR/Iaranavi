@@ -100,8 +100,8 @@ export function BuyPanel() {
         <summary>{t("The piece", "La pieza")}</summary>
         <p>
           {t(
-            "Turtleneck. Ye'kwana basketry relief, tone on tone. A gold seal and a hidden red line.",
-            "Cuello de morrocoy. Relieve de cestería ye'kwana, tono sobre tono. Un sello dorado y una línea roja escondida.",
+            "Turtleneck. Ye'kwana basketry relief, tone on tone. A white quartz seal and a hidden red line.",
+            "Cuello de morrocoy. Relieve de cestería ye'kwana, tono sobre tono. Un sello de cuarzo blanco y una línea roja escondida.",
           )}
         </p>
       </details>
