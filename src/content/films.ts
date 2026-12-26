@@ -20,7 +20,7 @@ export const FILMS: readonly Film[] = [
   {
     label: ["Film 6", "Vídeo 6"],
     title: ["The seal", "El sello"],
-    text: ["The brass bird being engraved. 15 s.", "El ave de latón mientras se graba. 15 s."],
+    text: ["The bird being engraved in quartz. 15 s.", "El ave mientras se graba en el cuarzo. 15 s."],
     image: "/media/fondo-atta.jpg",
     align: "xMaxYMid",
   },

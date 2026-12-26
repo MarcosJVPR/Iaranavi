@@ -401,8 +401,8 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .ppcell:hover .ppimg img{transform:scale(1.04)}
 .ppimg>span{position:absolute;top:8px;left:8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:#f6f3ec;padding:3px 6px}
 .ppcell b{font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
-.ppcol{font-size:12px;color:var(--mu)}
-.pppr{font-size:13px;font-weight:500;margin:6px 0 12px}
+.ppcol{font-size:12px;color:var(--mu);margin-bottom:14px}
+.pppr{font-size:13px;font-weight:500;margin:-8px 0 12px}
 .ppsel{align-self:stretch;border:1px solid var(--bk);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:11px 4px;transition:background .3s,color .3s}
 .ppcell:hover .ppsel{background:var(--bk);color:#f6f3ec}
 

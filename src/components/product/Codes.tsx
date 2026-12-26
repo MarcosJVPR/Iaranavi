@@ -21,7 +21,7 @@ export function Codes() {
               style={{ objectFit: "contain", marginBottom: 10, display: "block", filter: "drop-shadow(0 4px 6px rgba(0,0,0,.2))" }}
             />
             <h3>{t("The bird", "El ave")}</h3>
-            <p className="muted">{t("A gold brass seal, engraved.", "Un sello de latón dorado, grabado.")}</p>
+            <p className="muted">{t("White quartz in a light bronze ring, engraved.", "Cuarzo blanco con aro de bronce claro, grabado.")}</p>
           </Up>
           <Up>
             <svg viewBox="0 0 64 64">

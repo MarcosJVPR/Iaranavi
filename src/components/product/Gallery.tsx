@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const PHOTOS = [
   { src: "/media/tepuy/galeria-hombre.jpg", alt: "Huehanna, men" },
+  { src: "/media/tepuy/boton-cuarzo-cerca.jpg", alt: "Huehanna, quartz seal at the collar" },
   { src: "/media/tepuy/galeria-mujer.jpg", alt: "Huehanna, women" },
   { src: "/media/tepuy/galeria-espalda.jpg", alt: "Huehanna, back" },
 ];

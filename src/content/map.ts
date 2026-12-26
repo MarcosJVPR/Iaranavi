@@ -121,8 +121,8 @@ export const MAP_PINS: readonly MapPin[] = [
     title: ["Yellow-banded poison frog", "Rana flecha amarilla"],
     kicker: ["Wildlife · house colour", "Fauna · color de la casa"],
     body: [
-      "Dendrobates leucomelas. A small yellow and black frog of the Guiana Shield; its colours warn that it is poisonous. Our gold: the seal of the bird.",
-      "Dendrobates leucomelas. Rana pequeña amarilla y negra del Escudo Guayanés; sus colores avisan de que es venenosa. Nuestro oro: el sello del ave.",
+      "Dendrobates leucomelas. A small yellow and black frog of the Guiana Shield; its colours warn that it is poisonous.",
+      "Dendrobates leucomelas. Rana pequeña amarilla y negra del Escudo Guayanés; sus colores avisan de que es venenosa.",
     ],
   },
   {
