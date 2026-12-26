@@ -37,7 +37,7 @@ export function BuyPanel() {
       <div className="meter">
         <i id="met" style={{ width: "2%" }} />
       </div>
-      <p className="price">{pick(PRICE)}</p>
+      {PRICE && <p className="price">{pick(PRICE)}</p>}
 
       <div className="lbl">{t("Cut", "Corte")}</div>
       <Segmented<Cut>

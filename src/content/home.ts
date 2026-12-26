@@ -92,7 +92,7 @@ export const HOME_SCREENS: readonly LookScreen[] = [
 ];
 
 /** The two pieces side by side, under the screens. */
-export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: Bi }[] = [
+export const HOME_PAIR: readonly { cut: Cut; src: string; label: Bi; colour: Bi; price: Bi | null }[] = [
   { cut: "w", src: "/media/tepuy/ficha-mujer.jpg", label: ["Women", "Mujer"], colour: ["Black · quartz drop", "Negro · gota de cuarzo"], price: PRICE },
   { cut: "m", src: "/media/tepuy/ficha-hombre.jpg", label: ["Men", "Hombre"], colour: ["Black · quartz seal", "Negro · sello de cuarzo"], price: PRICE },
 ];

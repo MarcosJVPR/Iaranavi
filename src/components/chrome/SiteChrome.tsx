@@ -76,7 +76,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       {children}
       <Footer />
       <div id="buy" className={buyOn ? "on" : undefined}>
-        <span>{`Huehanna · ${pick(PRICE)} · 000/150`}</span>
+        <span>{["Huehanna", PRICE && pick(PRICE), "000/150"].filter(Boolean).join(" · ")}</span>
         <Link href="/huehanna" id="buya">
           {t("Reserve", "Reservar")}
         </Link>
