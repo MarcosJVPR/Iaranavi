@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CasaIntro } from "@/components/house/CasaIntro";
-import { CauraMap } from "@/components/house/CauraMap";
+import { AttaFilm } from "@/components/house/AttaFilm";
 import { Receipts } from "@/components/house/Receipts";
 import { SplitText } from "@/components/motion/SplitText";
-import { MapHeading } from "@/components/house/MapHeading";
 
 export const metadata: Metadata = { title: "Ättä · IARANAVI" };
 
@@ -37,12 +36,7 @@ export default function CasaPage() {
           />
         </div>
       </section>
-      <section className="band dark" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <MapHeading />
-          <CauraMap />
-        </div>
-      </section>
+      <AttaFilm />
       <Receipts />
     </main>
   );
