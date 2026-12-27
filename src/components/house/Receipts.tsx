@@ -12,10 +12,7 @@ export function Receipts() {
       <div className="txt">
         <Up as="h2">{t("The receipts", "Los recibos")}</Up>
         <Up as="p" className="lead">
-          {t(
-            "5% of every piece goes to ye'kwana organisations. Every transfer will be published here.",
-            "El 5 % de cada pieza va a organizaciones ye'kwana. Aquí publicaremos cada transferencia.",
-          )}
+          {t("Every transfer will be published here.", "Aquí publicaremos cada transferencia.")}
         </Up>
       </div>
       <div className="film">
