@@ -441,3 +441,5 @@ h3{font-size:clamp(24px,2.4vw,28px)}
 .attawords .aw3{font-size:15px;color:#a39d90;margin:clamp(40px,7vh,72px) auto 0}
 @media(prefers-reduced-motion:reduce){.fog{animation:none}}
 #casa .split{background:var(--fog)}
+/* The display W reads poorly in "ye'kwana": set that title in the text face. */
+.scr-punto .scrti{font-family:var(--f-sans),system-ui,sans-serif;font-weight:300;letter-spacing:.1em}
