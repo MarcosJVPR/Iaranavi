@@ -81,7 +81,7 @@ export function LookScreens() {
           <section
             key={s.id}
             id={i === 0 ? "hero" : undefined}
-            className={seal ? "scr seal" : "scr"}
+            className={`scr scr-${s.id}${seal ? " seal" : ""}`}
             data-hdr="dark"
           >
             <div className="scrimg" aria-hidden="true">

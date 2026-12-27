@@ -12,6 +12,7 @@ export function CasaIntro() {
         <p className="sub" style={{ animationDelay: ".6s" }}>
           {t("The ye'kwana roundhouse", "La casa redonda ye'kwana")}
         </p>
+        <i className="redline" aria-hidden="true" />
       </div>
     </>
   );
