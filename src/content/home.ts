@@ -52,12 +52,12 @@ export interface LookScreen {
 export const HOME_SCREENS: readonly LookScreen[] = [
   {
     id: "selva",
-    src: "/media/inicio/inicio-tepuy-1-de-pie.jpg",
+    src: "/media/inicio/inicio-ella-1-espalda.jpg",
     position: "50% 30%",
     slides: [
-      { src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", wide: "/media/inicio/inicio-tepuy-1-de-pie-16x9.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-ella-1-espalda.jpg", wide: "/media/inicio/inicio-ella-1-espalda-16x9.jpg", position: "50% 30%" },
+      { src: "/media/inicio/inicio-ella-2-frente.jpg", wide: "/media/inicio/inicio-ella-2-frente-16x9.jpg", position: "50% 30%" },
       { src: "/media/inicio/inicio-tepuy-2-dron.jpg", wide: "/media/inicio/inicio-tepuy-2-dron-16x9.jpg", position: "50% 40%" },
-      { src: "/media/inicio/inicio-tepuy-3-perfil.jpg", wide: "/media/inicio/inicio-tepuy-3-perfil-16x9.jpg", position: "50% 30%" },
     ],
     eyebrow: ["Edition 01 · 150 pieces", "Edición 01 · 150 piezas"],
     title: ["Huehanna", "Huehanna"],
@@ -71,13 +71,13 @@ export const HOME_SCREENS: readonly LookScreen[] = [
     link: ["See the relief", "Ver el relieve"],
   },
   {
-    id: "ella",
-    src: "/media/tepuy/ella-espalda.jpg",
-    slides: [{ src: "/media/tepuy/ella-espalda.jpg", wide: "/media/tepuy/ella-espalda-16x9.jpg", position: "50% 30%" }],
-        eyebrow: ["For her", "Para ella"],
-    title: ["Huehanna", "Huehanna"],
+    id: "el",
+    src: "/media/inicio/inicio-tepuy-1-de-pie.jpg",
+    slides: [{ src: "/media/inicio/inicio-tepuy-1-de-pie.jpg", wide: "/media/inicio/inicio-tepuy-1-de-pie-16x9.jpg", position: "50% 30%" }],
+    eyebrow: ["Huehanna", "Huehanna"],
+    title: ["Him", "Él"],
     link: ["Reserve", "Reservar"],
-    cut: "w",
+    cut: "m",
     linkStyle: "button",
   },
   {
