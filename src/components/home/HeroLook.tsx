@@ -8,7 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { useSite, type Cut } from "@/lib/site";
 
 /**
- * The pair walking in the watercolour, full screen, with links to each cut.
+ * The pair walking on the tepui, full screen, with links to each cut.
  * Photos side by side on wide screens; on phones they cross-fade.
  */
 export function HeroLook() {

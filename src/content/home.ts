@@ -6,7 +6,7 @@ import { PRICE } from "@/content/product";
  * Opening of the home page. A film plays in place of the photos where one exists
  * for that orientation (portrait for phones, landscape for wider screens); elsewhere the photos stay.
  */
-/** A looping opening film. `tone: "light"` sets dark text and puts the title in the sky, for pale watercolour backgrounds. */
+/** A looping opening film. `tone: "light"` sets dark text and puts the title in the sky, for films with a pale sky. */
 export interface HeroFilm {
   src: string;
   poster: string;
